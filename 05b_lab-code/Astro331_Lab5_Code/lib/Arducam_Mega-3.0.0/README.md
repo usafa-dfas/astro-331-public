@@ -36,3 +36,5 @@ Arducam released Mega SDK for mega camera. The specific test is as follows:
 
 [arducam-mega-getting-started](https://www.arducam.com/docs/arducam-mega/arducam-mega-getting-started/packs/getStarted.html)
 
+
+Note: the library's example sketches and the original download .zip were removed from this course copy to keep the repo small. They are available from the upstream repository: https://github.com/ArduCAM/Arducam_Mega
