@@ -2,12 +2,12 @@
 
 This is the **student-facing** repo for ASTRO 331 Space Systems Engineering. Everything here is visible to students: course info, readings, lesson material, homework and skills reviews, lab guidance and code, capstone guidance, apps, and data.
 
-A private sibling repo, `../astro331-instructor-only`, holds solutions, quizzes, exams, and grading material. It may or may not be added to your session.
+A private sibling repo, `../astro-331-instructor-only`, holds solutions, quizzes, exams, and grading material. It may or may not be added to your session.
 
 ## Everything here is public — treat it that way
 
 - Never add solutions, answer keys, final answers, quiz/exam content, rubrics, or grading notes to this repo, even partially or as "hints."
-- If you can see `../astro331-instructor-only`, use it only to check consistency. Do not copy from it.
+- If you can see `../astro-331-instructor-only`, use it only to check consistency. Do not copy from it.
 - Git history is permanent: assume anything committed here is seen by students forever, even if deleted later.
 - Before finishing a task, list every file you changed so I can review it.
 
@@ -74,5 +74,5 @@ Students get PDFs alongside the `.pptx`/`.docx` where practical.
 
 ## Git
 
-- Never commit files from `../astro331-instructor-only`, or anything with `solution`, `key`, `rubric`, `quiz`, or `exam` in its name.
+- Never commit files from `../astro-331-instructor-only`, or anything with `solution`, `key`, `rubric`, `quiz`, or `exam` in its name.
 - `.gitignore` should exclude Office lock files (`~$*.docx`, `~$*.xlsx`, `~$*.pptx`).
