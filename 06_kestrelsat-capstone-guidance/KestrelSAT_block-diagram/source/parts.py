@@ -71,7 +71,7 @@ PARTS = {
           links=[("Product", "https://www.pololu.com/product/2997"),
                  ("Datasheet", "https://www.pololu.com/file/0J1663/TB9051FTG_datasheet_en_20190206.pdf")]),
  11: dict(func="Reaction Wheel Motor", name="9.7:1 25D HP 6 V gearmotor + encoder", pn="Pololu 4802",
-          iface="Quadrature encoder A / B",
+          iface="Encoder A / B, encoder on 3.3 V",
           specs=["1000 RPM no-load at 6 V", "48 CPR Hall encoder (464.64 counts/output rev)",
                  "Stall 2.3 kg·cm, 6 A (extrap.)"],
           links=[("Product", "https://www.pololu.com/product/4802"),

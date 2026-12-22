@@ -42,7 +42,7 @@ def parts_table_html():
     <tbody>{''.join(rows)}</tbody>
   </table>
   <p class="foot">Also in the power path: a power switch on the 5 V output and a Schottky diode feeding the Adalogger's USB pin
-  (blocks back-feed when a USB cable is plugged in). Specs are vendor figures; check the datasheet before relying on a limit.</p>
+  (blocks back-feed when a USB cable is plugged in). The motor encoder (11) runs from the Adalogger's 3.3 V pin, just below Pololu's 3.5 V minimum; it has worked in the lab and keeps the A/B outputs at 3.3 V. Specs are vendor figures; check the datasheet before relying on a limit.</p>
 </section>"""
 
 PARTS_CSS = """
@@ -122,6 +122,7 @@ for n, p in PARTS.items():
 md += ["", "## Wiring colors", "",
        "| Color | Signal |", "|---|---|",
        "| Red (thick) | +5 V bus from the power manager, after the power switch |",
+       "| Dark red | +3.3 V from the Adalogger to the motor encoder |",
        "| Orange | Battery (3.0–4.2 V) |", "| Amber | Solar array (≈6 V) |",
        "| Black / red / blue / yellow cable | STEMMA QT (Qwiic) I²C: GND / 3.3 V / SDA / SCL |",
        "| Green | UART serial to the XBee |", "| Violet | SPI to the camera |", "| Pink | PWM motor commands |",

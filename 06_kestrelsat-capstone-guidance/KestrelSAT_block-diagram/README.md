@@ -37,6 +37,7 @@ The diagram is generated from `source/` (`cd source && python3 publish.py`), so 
 | Color | Signal |
 |---|---|
 | Red (thick) | +5 V bus from the power manager, after the power switch |
+| Dark red | +3.3 V from the Adalogger to the motor encoder |
 | Orange | Battery (3.0–4.2 V) |
 | Amber | Solar array (≈6 V) |
 | Black / red / blue / yellow cable | STEMMA QT (Qwiic) I²C: GND / 3.3 V / SDA / SCL |
