@@ -15,7 +15,7 @@
  * 
  * @section hardware Hardware Requirements
  * - ESP32 microcontroller (SparkFun Thing Plus ESP32-WROOM)
- * - ICM-20948 9-DoF IMU (via I2C at 0x36)
+ * - ICM-20948 9-DoF IMU (via I2C at 0x69)
  * - MAX17048 Fuel Gauge (via I2C at 0x36)
  * - Pololu TB9051FTG Motor Driver
  * - DC motor with quadrature encoder
