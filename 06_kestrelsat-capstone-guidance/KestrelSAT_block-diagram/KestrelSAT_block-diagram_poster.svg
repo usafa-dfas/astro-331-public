@@ -252,13 +252,17 @@
 <text x="807.0" y="950.5" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• Programmable gain</text>
 <rect x="1015" y="811.3" width="165" height="160.9" rx="8" fill="#FFFFFF" stroke="#155E75" stroke-width="1.6" filter="url(#shadow)"/>
 <rect x="1015" y="811.3" width="165" height="5" rx="2" fill="#155E75"/>
-<text x="1027.0" y="856.2" font-family="Inter, Arial, sans-serif" font-size="14.50" font-weight="700" fill="#1F2937" text-anchor="start">Sun Sensors</text>
-<text x="1027.0" y="874.7" font-family="Inter, Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4B5563" text-anchor="start">4× phototransistor +</text>
-<text x="1027.0" y="889.4" font-family="Inter, Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4B5563" text-anchor="start">resistor</text>
-<text x="1027.0" y="905.7" font-family="JetBrains Mono, monospace" font-size="10.00" font-weight="500" fill="#155E75" text-anchor="start">+X · −X · +Y · −Y faces</text>
-<text x="1027.0" y="918.5" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#6B7280" text-anchor="start">Analog 0–3.3 V</text>
-<text x="1027.0" y="931.3" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• Output voltage rises with</text>
-<text x="1027.0" y="944.1" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">   light</text>
+<text x="1027.0" y="836.8" font-family="Inter, Arial, sans-serif" font-size="14.50" font-weight="700" fill="#1F2937" text-anchor="start">Sun Sensors</text>
+<text x="1027.0" y="855.3" font-family="Inter, Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4B5563" text-anchor="start">4× phototransistor + 1 kΩ</text>
+<text x="1027.0" y="870.1" font-family="Inter, Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4B5563" text-anchor="start">resistor</text>
+<text x="1027.0" y="886.3" font-family="JetBrains Mono, monospace" font-size="10.00" font-weight="500" fill="#155E75" text-anchor="start">BPT-NPG3C1</text>
+<text x="1027.0" y="899.1" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#6B7280" text-anchor="start">+X→A0 · +Y→A1 · −X→A2 ·</text>
+<text x="1027.0" y="911.9" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#6B7280" text-anchor="start">−Y→A3</text>
+<text x="1027.0" y="924.7" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• Powered by the ADC board</text>
+<text x="1027.0" y="937.5" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">   (3.3 V)</text>
+<text x="1027.0" y="950.3" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• Emitter → ADC input, 1 kΩ</text>
+<text x="1027.0" y="963.1" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">   to GND</text>
+<text x="1027.0" y="975.9" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• Output rises with light</text>
 <rect x="1235" y="811.3" width="220" height="160.9" rx="8" fill="#FFFFFF" stroke="#6B21A8" stroke-width="1.6" filter="url(#shadow)"/>
 <rect x="1235" y="811.3" width="220" height="5" rx="2" fill="#6B21A8"/>
 <text x="1247.0" y="849.8" font-family="Inter, Arial, sans-serif" font-size="14.50" font-weight="700" fill="#1F2937" text-anchor="start">Payload Camera</text>
