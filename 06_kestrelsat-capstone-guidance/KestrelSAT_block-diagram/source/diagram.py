@@ -391,7 +391,7 @@ def draw(level, height=880, fs=1.0):
 
     # ------------------------------------------------ notes panel
     addr = [("0x40", "Solar power monitor", 2), ("0x41", "Battery power monitor", 5),
-            ("0x48", "Sun sensor ADC", 14), ("0x4A", "IMU", 13)]
+            ("0x48", "Sun sensor ADC", 14), ("0x69", "IMU", 13)]
     y0, dy = Y(178) + 46 * fs, (Y(325) - Y(178) - 56 * fs) / 3.4
     for i, (a, nm, n) in enumerate(addr):
         y = y0 + i * dy

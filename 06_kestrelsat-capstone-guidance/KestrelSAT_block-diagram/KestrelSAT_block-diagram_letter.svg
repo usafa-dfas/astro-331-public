@@ -214,10 +214,10 @@
 <rect x="570" y="976.6" width="180" height="5" rx="2" fill="#155E75"/>
 <text x="582.0" y="1028.1" font-family="Inter, Arial, sans-serif" font-size="20.15" font-weight="700" fill="#1F2937" text-anchor="start">IMU (Attitude</text>
 <text x="582.0" y="1053.9" font-family="Inter, Arial, sans-serif" font-size="20.15" font-weight="700" fill="#1F2937" text-anchor="start">Sensor)</text>
-<text x="582.0" y="1078.1" font-family="Inter, Arial, sans-serif" font-size="15.60" font-weight="400" fill="#4B5563" text-anchor="start">BNO085 9-DoF</text>
-<text x="582.0" y="1098.1" font-family="Inter, Arial, sans-serif" font-size="15.60" font-weight="400" fill="#4B5563" text-anchor="start">orientation IMU</text>
-<text x="582.0" y="1119.1" font-family="JetBrains Mono, monospace" font-size="13.65" font-weight="500" fill="#155E75" text-anchor="start">Adafruit 4754</text>
-<text x="582.0" y="1136.6" font-family="Inter, Arial, sans-serif" font-size="13.65" font-weight="400" fill="#6B7280" text-anchor="start">I²C 0x4A</text>
+<text x="582.0" y="1078.1" font-family="Inter, Arial, sans-serif" font-size="15.60" font-weight="400" fill="#4B5563" text-anchor="start">ICM-20948 9-DoF</text>
+<text x="582.0" y="1098.1" font-family="Inter, Arial, sans-serif" font-size="15.60" font-weight="400" fill="#4B5563" text-anchor="start">IMU breakout (Qwiic)</text>
+<text x="582.0" y="1119.1" font-family="JetBrains Mono, monospace" font-size="13.65" font-weight="500" fill="#155E75" text-anchor="start">SparkFun SEN-15335</text>
+<text x="582.0" y="1136.6" font-family="Inter, Arial, sans-serif" font-size="13.65" font-weight="400" fill="#6B7280" text-anchor="start">I²C 0x69 (default)</text>
 <rect x="795" y="976.6" width="180" height="190.2" rx="8" fill="#FFFFFF" stroke="#155E75" stroke-width="1.6" filter="url(#shadow)"/>
 <rect x="795" y="976.6" width="180" height="5" rx="2" fill="#155E75"/>
 <text x="807.0" y="1028.1" font-family="Inter, Arial, sans-serif" font-size="20.15" font-weight="700" fill="#1F2937" text-anchor="start">Sun Sensor</text>
@@ -294,7 +294,7 @@
 <text x="945.0" y="373.0" font-family="'JetBrains Mono', monospace" font-size="15.60" font-weight="700" fill="#0F172A" text-anchor="start" >0x48</text>
 <text x="1004.8" y="373.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15.60" font-weight="500" fill="#1F2937" text-anchor="start" >Sun sensor ADC</text>
 <text x="1131.8" y="373.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.30" font-weight="400" fill="#6B7280" text-anchor="start" >(14)</text>
-<text x="945.0" y="412.5" font-family="'JetBrains Mono', monospace" font-size="15.60" font-weight="700" fill="#0F172A" text-anchor="start" >0x4A</text>
+<text x="945.0" y="412.5" font-family="'JetBrains Mono', monospace" font-size="15.60" font-weight="700" fill="#0F172A" text-anchor="start" >0x69</text>
 <text x="1004.8" y="412.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15.60" font-weight="500" fill="#1F2937" text-anchor="start" >IMU</text>
 <text x="1040.6" y="412.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.30" font-weight="400" fill="#6B7280" text-anchor="start" >(13)</text>
 <text x="1221.5" y="294.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15.60" font-weight="400" fill="#1F2937" text-anchor="start" >•  All grounds are common.</text>
@@ -348,7 +348,7 @@
 <a href="https://www.pololu.com/product/4802" target="_blank"><rect x="1250" y="563.8" width="200" height="225.4" fill="#000" fill-opacity="0"/></a>
 <circle cx="572" cy="978.6" r="12.9" fill="#155E75" stroke="#FFFFFF" stroke-width="2"/>
 <text x="572.0" y="983.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.95" font-weight="700" fill="#FFFFFF" text-anchor="middle" >13</text>
-<a href="https://www.adafruit.com/product/4754" target="_blank"><rect x="570" y="976.6" width="180" height="190.2" fill="#000" fill-opacity="0"/></a>
+<a href="https://www.sparkfun.com/sparkfun-9dof-imu-breakout-icm-20948-qwiic.html" target="_blank"><rect x="570" y="976.6" width="180" height="190.2" fill="#000" fill-opacity="0"/></a>
 <circle cx="797" cy="978.6" r="12.9" fill="#155E75" stroke="#FFFFFF" stroke-width="2"/>
 <text x="797.0" y="983.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.95" font-weight="700" fill="#FFFFFF" text-anchor="middle" >14</text>
 <a href="https://www.adafruit.com/product/1083" target="_blank"><rect x="795" y="976.6" width="180" height="190.2" fill="#000" fill-opacity="0"/></a>
