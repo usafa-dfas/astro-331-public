@@ -202,8 +202,8 @@
 <rect x="1015" y="723.9" width="165" height="135.9" rx="8" fill="#FFFFFF" stroke="#155E75" stroke-width="1.6" filter="url(#shadow)"/>
 <rect x="1015" y="723.9" width="165" height="5" rx="2" fill="#155E75"/>
 <text x="1097.5" y="780.6" font-family="Inter, Arial, sans-serif" font-size="18.70" font-weight="700" fill="#1F2937" text-anchor="middle">Sun Sensors</text>
-<text x="1097.5" y="803.7" font-family="Inter, Arial, sans-serif" font-size="14.85" font-weight="400" fill="#4B5563" text-anchor="middle">4× phototransistor</text>
-<text x="1097.5" y="822.7" font-family="Inter, Arial, sans-serif" font-size="14.85" font-weight="400" fill="#4B5563" text-anchor="middle">+ 1 kΩ resistor</text>
+<text x="1097.5" y="803.7" font-family="Inter, Arial, sans-serif" font-size="14.85" font-weight="400" fill="#4B5563" text-anchor="middle">4× phototransistor,</text>
+<text x="1097.5" y="822.7" font-family="Inter, Arial, sans-serif" font-size="14.85" font-weight="400" fill="#4B5563" text-anchor="middle">1 kΩ to GND</text>
 <rect x="1235" y="723.9" width="220" height="135.9" rx="8" fill="#FFFFFF" stroke="#6B21A8" stroke-width="1.6" filter="url(#shadow)"/>
 <rect x="1235" y="723.9" width="220" height="5" rx="2" fill="#6B21A8"/>
 <text x="1345.0" y="780.6" font-family="Inter, Arial, sans-serif" font-size="18.70" font-weight="700" fill="#1F2937" text-anchor="middle">Payload Camera</text>
