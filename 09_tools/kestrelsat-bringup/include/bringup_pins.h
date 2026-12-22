@@ -65,6 +65,15 @@
 // I2C addresses (the same on both boards)
 #define INA238_SOLAR_ADDR   0x40   // solar panel INA238 (factory address, as in Lab 3)
 #define INA238_BATTERY_ADDR 0x44   // battery INA238 (A1 address jumper soldered closed)
+
+// Which way current flows through each INA238. The chip reads + when current flows from
+// VIN+ to VIN-. Multiplying by -1 flips that.
+//   Solar:   array + on VIN+, power manager on VIN-,   so + = power coming from the panels
+//   Battery: battery + on VIN+, power manager on VIN-, so the chip reads + when DISCHARGING.
+//            We flip it so that + = charging and - = discharging.
+#define SOLAR_CURRENT_SIGN    1
+#define BATTERY_CURRENT_SIGN -1
+
 #define ADS1015_ADDR        0x48   // sun sensor ADC (factory address)
 #define IMU_ADDR_AD0_HIGH   0x69   // ICM-20948 (the lab code uses AD0 = 1)
 #define MAX17048_ADDR       0x36   // fuel gauge on the ESP32 Thing Plus only

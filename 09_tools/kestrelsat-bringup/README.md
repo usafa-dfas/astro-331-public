@@ -50,6 +50,10 @@ For a kit with the older Pololu 4758 motor, set `ENCODER_COUNTS_PER_WHEEL_REV` t
 
 The battery INA238 needs its A1 address jumper soldered closed so it answers at `0x44`.
 
+**INA238 current path.** Solar: array + to VIN+, VIN- to the power manager's solar input.
+Battery: battery + to VIN+, VIN- to the power manager's battery input. The sketch flips the
+battery sign so that + means charging and - means discharging.
+
 ## XBee profiles
 
 Load these in XCTU before the `x` and `u` checks
