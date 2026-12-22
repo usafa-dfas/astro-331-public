@@ -53,5 +53,5 @@
 
 // How fast the throttle may rise, in fraction of full throttle per second. 0.5 means 2 s from
 // stopped to full. Without this limit, a full-throttle start draws about 5 A, which is more
-// than the 5 V supply can give.
+// than the 5 V supply is rated for.
 #define THROTTLE_RAMP_PER_S            0.5

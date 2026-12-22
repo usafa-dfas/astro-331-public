@@ -10,6 +10,7 @@
 
 void startWheel();                     // call once, in setup()
 void setWheelThrottle(float target);   // choose the throttle. 0 stops the wheel at once
+void stepWheelThrottle(float target);  // jump to the throttle with no ramp (Test A only)
 void updateWheel();                    // move the throttle a little closer to the target
 
 // Speeds in RPM. Both are negative when the throttle is positive.

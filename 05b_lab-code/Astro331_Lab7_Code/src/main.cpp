@@ -232,7 +232,7 @@ void showMenu() {
   say("  3  Toggle the LED");
   say("  4  List the files on the SD card");
   say("  60  Lab 6: attitude determination test");
-  say("  70  Lab 7: Test A, wheel torque (15 s, on the bench)");
+  say("  70  Lab 7: Test A, wheel torque (17 s, on the bench)");
   say("  71  Lab 7: Test B, slew (40 s, hanging)");
   say("  72,<percent>  Set the wheel throttle, -100 to 100");
   say("  73  Stream the wheel speed");
@@ -337,15 +337,22 @@ void streamWheelSpeed(const Command &command) {
 }
 
 /**
- * @brief Test A: speed the wheel up as fast as allowed, with KestrelSAT still on the bench.
+ * @brief Test A: find the wheel's torque and top speed, with KestrelSAT still on the bench.
  *
- * Used to find the wheel's angular acceleration, and from it the torque.
  *   0 to 3 s    wheel stopped
- *   3 to 10 s   full throttle. The throttle takes 2 s to get there (THROTTLE_RAMP_PER_S).
- *   10 to 15 s  throttle off
+ *   3 to 7 s    throttle jumps to 50%. The slope of the speed just after the jump is the
+ *               wheel's angular acceleration at half throttle.
+ *   7 to 12 s   throttle rises smoothly to 100%, and the wheel reaches its top speed
+ *   12 to 17 s  throttle off
+ *
+ * 70,<percent> jumps to a different throttle. A bigger jump draws more current: about 3 A at
+ * 50% and 5 A at 100%, which is more than the 5 V supply is rated for.
  */
 void runTestA(const Command &command) {
-  if (!openDataFile("Lab7_testA", "time (ms),w_RW_cmd (RPM),w_RW_meas (RPM)")) {
+  float stepThrottle = constrain(command.arg(0, 50), 10, 100) / 100.0;
+
+  if (!openDataFile("Lab7_testA", "time (ms),w_RW_cmd (RPM),w_RW_meas (RPM),"
+                    "battery (V),battery current (mA)")) {
     refuse(command, "no SD card");
     return;
   }
@@ -356,28 +363,44 @@ void runTestA(const Command &command) {
   wheelRPM_measured();                         // start a new average
 
   bool cancelled = false;
+  int stage = 1;                               // 1 = stopped, 2 = step, 3 = full, 4 = off
   unsigned long startTime = millis();
   unsigned long nextPoint = startTime + POINT_INTERVAL;
-  while (millis() - startTime < 15000) {
+  while (millis() - startTime < 17000) {
     if (stopRequested()) {                     // command 0 cancels the test
       cancelled = true;
       break;
     }
     unsigned long time = millis() - startTime;
-    if (time > 3000 && time < 10000) setWheelThrottle(1.0);
-    else setWheelThrottle(0);
+    if (stage == 1 && time >= 3000) {
+      stage = 2;
+      stepWheelThrottle(stepThrottle);         // jump, with no ramp
+    }
+    if (stage == 2 && time >= 7000) {
+      stage = 3;
+      setWheelThrottle(1.0);                   // rise smoothly to full throttle
+    }
+    if (stage == 3 && time >= 12000) {
+      stage = 4;
+      setWheelThrottle(0);
+    }
     updateWheel();
 
     if (millis() < nextPoint) continue;        // not time for the next test point yet
     nextPoint += POINT_INTERVAL;
     float commanded = wheelRPM_commanded();
     float measured = wheelRPM_measured();
+    float volts = batteryVoltage();
+    float milliamps = batteryCurrent_mA();     // negative = the battery is supplying power
 
-    writeDataRow(String(time) + "," + String(commanded, 1) + "," + String(measured, 1));
+    writeDataRow(String(time) + "," + String(commanded, 1) + "," + String(measured, 1) + "," +
+                 String(volts, 3) + "," + String(milliamps, 0));
 
     tlm.start("TP");
     tlm.add("w_cmd", commanded, 0);
     tlm.add("w_meas", measured, 1);
+    tlm.add("bat_V", volts, 2);
+    tlm.add("bat_mA", milliamps, 0);
     tlm.send();
   }
 

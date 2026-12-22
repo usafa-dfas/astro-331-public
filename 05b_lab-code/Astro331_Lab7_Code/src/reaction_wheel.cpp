@@ -70,6 +70,12 @@ void setWheelThrottle(float target) {
   }
 }
 
+void stepWheelThrottle(float target) {
+  targetThrottle = constrain(target, -1.0f, 1.0f);
+  throttle = targetThrottle;
+  motor.setOutput(throttle);
+}
+
 void updateWheel() {
   static unsigned long lastTime = 0;
   float seconds = (millis() - lastTime) / 1000.0;
