@@ -164,11 +164,12 @@
 <text x="57.0" y="1125.2" font-family="Inter, Arial, sans-serif" font-size="13.65" font-weight="400" fill="#6B7280" text-anchor="start">3.0–4.2 V (3.7 V nom.)</text>
 <rect x="280" y="986.4" width="190" height="176.1" rx="8" fill="#FFFFFF" stroke="#9A3412" stroke-width="1.6" filter="url(#shadow)"/>
 <rect x="280" y="986.4" width="190" height="5" rx="2" fill="#9A3412"/>
-<text x="292.0" y="1040.9" font-family="Inter, Arial, sans-serif" font-size="20.15" font-weight="700" fill="#1F2937" text-anchor="start">Battery Power</text>
-<text x="292.0" y="1066.7" font-family="Inter, Arial, sans-serif" font-size="20.15" font-weight="700" fill="#1F2937" text-anchor="start">Monitor</text>
-<text x="292.0" y="1090.9" font-family="Inter, Arial, sans-serif" font-size="15.60" font-weight="400" fill="#4B5563" text-anchor="start">INA238 V/I/P monitor</text>
-<text x="292.0" y="1111.9" font-family="JetBrains Mono, monospace" font-size="13.65" font-weight="500" fill="#9A3412" text-anchor="start">Adafruit 6349</text>
-<text x="292.0" y="1129.4" font-family="Inter, Arial, sans-serif" font-size="13.65" font-weight="400" fill="#6B7280" text-anchor="start">I²C 0x41 (A0 jumper)</text>
+<text x="292.0" y="1032.1" font-family="Inter, Arial, sans-serif" font-size="20.15" font-weight="700" fill="#1F2937" text-anchor="start">Battery Power</text>
+<text x="292.0" y="1057.9" font-family="Inter, Arial, sans-serif" font-size="20.15" font-weight="700" fill="#1F2937" text-anchor="start">Monitor</text>
+<text x="292.0" y="1082.2" font-family="Inter, Arial, sans-serif" font-size="15.60" font-weight="400" fill="#4B5563" text-anchor="start">INA238 V/I/P monitor</text>
+<text x="292.0" y="1103.2" font-family="JetBrains Mono, monospace" font-size="13.65" font-weight="500" fill="#9A3412" text-anchor="start">Adafruit 6349</text>
+<text x="292.0" y="1120.7" font-family="Inter, Arial, sans-serif" font-size="13.65" font-weight="400" fill="#6B7280" text-anchor="start">I²C 0x44 (A1 jumper</text>
+<text x="292.0" y="1138.1" font-family="Inter, Arial, sans-serif" font-size="13.65" font-weight="400" fill="#6B7280" text-anchor="start">closed)</text>
 <rect x="575" y="273.7" width="290" height="143.7" rx="8" fill="#FFFFFF" stroke="#065F46" stroke-width="1.6" filter="url(#shadow)"/>
 <rect x="575" y="273.7" width="290" height="5" rx="2" fill="#065F46"/>
 <text x="587.0" y="306.1" font-family="Inter, Arial, sans-serif" font-size="20.15" font-weight="700" fill="#1F2937" text-anchor="start">Comm Radio</text>
@@ -290,7 +291,7 @@
 <text x="945.0" y="294.0" font-family="'JetBrains Mono', monospace" font-size="15.60" font-weight="700" fill="#0F172A" text-anchor="start" >0x40</text>
 <text x="1004.8" y="294.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15.60" font-weight="500" fill="#1F2937" text-anchor="start" >Solar power monitor</text>
 <text x="1160.4" y="294.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.30" font-weight="400" fill="#6B7280" text-anchor="start" >(2)</text>
-<text x="945.0" y="333.5" font-family="'JetBrains Mono', monospace" font-size="15.60" font-weight="700" fill="#0F172A" text-anchor="start" >0x41</text>
+<text x="945.0" y="333.5" font-family="'JetBrains Mono', monospace" font-size="15.60" font-weight="700" fill="#0F172A" text-anchor="start" >0x44</text>
 <text x="1004.8" y="333.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15.60" font-weight="500" fill="#1F2937" text-anchor="start" >Battery power monitor</text>
 <text x="1175.5" y="333.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.30" font-weight="400" fill="#6B7280" text-anchor="start" >(5)</text>
 <text x="945.0" y="373.0" font-family="'JetBrains Mono', monospace" font-size="15.60" font-weight="700" fill="#0F172A" text-anchor="start" >0x48</text>

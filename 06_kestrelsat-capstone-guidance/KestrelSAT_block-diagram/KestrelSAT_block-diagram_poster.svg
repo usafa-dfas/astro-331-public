@@ -175,7 +175,7 @@
 <text x="292.0" y="859.5" font-family="Inter, Arial, sans-serif" font-size="14.50" font-weight="700" fill="#1F2937" text-anchor="start">Battery Power Monitor</text>
 <text x="292.0" y="878.1" font-family="Inter, Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4B5563" text-anchor="start">INA238 V/I/P monitor</text>
 <text x="292.0" y="894.3" font-family="JetBrains Mono, monospace" font-size="10.00" font-weight="500" fill="#9A3412" text-anchor="start">Adafruit 6349</text>
-<text x="292.0" y="907.1" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#6B7280" text-anchor="start">I²C 0x41 (A0 jumper)</text>
+<text x="292.0" y="907.1" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#6B7280" text-anchor="start">I²C 0x44 (A1 jumper closed)</text>
 <text x="292.0" y="919.9" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• 0–85 V bus, 15 mΩ shunt</text>
 <text x="292.0" y="932.7" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• 16-bit ADC, up to 10 A</text>
 <text x="292.0" y="945.5" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• Reads V, I, P in/out of battery</text>
@@ -317,7 +317,7 @@
 <text x="945.0" y="229.0" font-family="'JetBrains Mono', monospace" font-size="12.00" font-weight="700" fill="#0F172A" text-anchor="start" >0x40</text>
 <text x="991.0" y="229.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.00" font-weight="500" fill="#1F2937" text-anchor="start" >Solar power monitor</text>
 <text x="1112.8" y="229.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="400" fill="#6B7280" text-anchor="start" >(2)</text>
-<text x="945.0" y="264.1" font-family="'JetBrains Mono', monospace" font-size="12.00" font-weight="700" fill="#0F172A" text-anchor="start" >0x41</text>
+<text x="945.0" y="264.1" font-family="'JetBrains Mono', monospace" font-size="12.00" font-weight="700" fill="#0F172A" text-anchor="start" >0x44</text>
 <text x="991.0" y="264.1" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.00" font-weight="500" fill="#1F2937" text-anchor="start" >Battery power monitor</text>
 <text x="1124.5" y="264.1" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="400" fill="#6B7280" text-anchor="start" >(5)</text>
 <text x="945.0" y="299.1" font-family="'JetBrains Mono', monospace" font-size="12.00" font-weight="700" fill="#0F172A" text-anchor="start" >0x48</text>
