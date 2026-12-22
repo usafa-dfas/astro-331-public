@@ -17,3 +17,5 @@ Use this repository to download KestrelSAT code for in-class labs.
 - Once the PlatformIO extension initializes, the bottom left toolbar should look like this (folder that is opened should be listed):
 
   ![toolbar](assets/uploadBar.png)
+
+- The `common` folder is not a lab. It holds the master copies of helper files that several labs share. Each lab folder already has its own copy, so you never need to open it.
