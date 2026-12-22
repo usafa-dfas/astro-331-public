@@ -207,19 +207,20 @@ String readSunSensorsMCU() {
   return line + " V";
 }
 
-// Read the sun sensors once. They may be wired to the ADS1015 or to the MCU's analog pins.
-// Unconnected inputs still show some voltage, so only shining a light on each sensor (menu
-// 's') proves they work. That is why this check reports INFO and not PASS.
+// Read the sun sensors from the ADS1015, or from the MCU's own pins if there is no ADS1015.
+String readSunSensors() {
+  if (adsFound) return "ADS1015: " + readSunSensorsADS();
+  return "MCU pins A0-A3: " + readSunSensorsMCU();
+}
+
+// Find the ADS1015 and read the sun sensors once. This prints INFO and not PASS because
+// only shining a light on each sensor (menu 's') proves that it works.
 void checkSunSensors() {
   analogReadResolution(12);
   adsFound = ads.begin(ADS1015_ADDR, &Wire);
-  if (adsFound) {
-    ads.setGain(GAIN_ONE);                   // measures up to 4.096 V, enough for 3.3 V signals
-    Serial.println("[INFO] Sun sensors, ADS1015 (0x48): " + readSunSensorsADS());
-  } else {
-    Serial.println("[INFO] Sun sensors: no ADS1015 at 0x48");
-  }
-  Serial.println("[INFO] Sun sensors, MCU pins A0-A3: " + readSunSensorsMCU());
+  if (adsFound) ads.setGain(GAIN_ONE);       // measures up to 4.096 V, enough for 3.3 V signals
+  else report("WARN", "Sun sensor ADC (ADS1015)", "not found at 0x48. Reading the MCU's analog pins instead.");
+  Serial.println("[INFO] Sun sensors, " + readSunSensors());
   Serial.println("[INFO] Use menu 's' and shine a light on each sensor to test them.");
 }
 
@@ -373,8 +374,7 @@ void checkMotorAndEncoder() {
 void streamSunSensors() {
   Serial.println("[INFO] Shine a light on each sensor. Press Enter to stop.");
   while (!Serial.available()) {
-    if (adsFound) Serial.print("ADS1015: " + readSunSensorsADS() + "  |  ");
-    Serial.println("MCU pins: " + readSunSensorsMCU());
+    Serial.println(readSunSensors());
     delay(500);
   }
   waitForKey(0);                             // clear what the user typed

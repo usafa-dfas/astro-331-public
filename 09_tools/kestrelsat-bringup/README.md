@@ -20,7 +20,7 @@ peripheral, one at a time, on the **Feather RP2040 Adalogger** (default) or the
 | `x` | Read the KestrelSAT XBee settings with `+++` / `AT` commands. Proves both XBee wires work, and shows whether the new profile (115200 baud) is loaded |
 | `u` | Link test: sends `bring-up hello N` over XBee each second and prints anything the ground sends back |
 | `m` | Spins the reaction wheel at +50 %, -50 % and +100 % (about 20 s, with gradual speed changes) and checks the encoder counts both ways |
-| `s` | Sun sensor voltages until you press Enter, from the ADS1015 (if found) and from pins A0-A3 |
+| `s` | Sun sensor voltages until you press Enter, from the ADS1015, or from the MCU pins A0-A3 if no ADS1015 is found |
 | `p` | Solar and battery voltage and current for 10 s |
 
 ## Wiring on the Adalogger (proposed)
@@ -33,7 +33,7 @@ All pins are 3.3 V. These pin choices are proposed; change them in
 | XBee DOUT (radio transmit) | RX (GP1) | 16 |
 | XBee DIN (radio receive) | TX (GP0) | 17 |
 | I2C: INA238 solar `0x40`, INA238 battery `0x44`, ADS1015 `0x48`, IMU `0x69` | SDA / SCL | SDA / SCL |
-| Sun sensors +X, +Y, -X, -Y (either here or on ADS1015 inputs A0-A3) | A0, A1, A2, A3 | A0, A1, A2, A3 |
+| Sun sensors +X, +Y, -X, -Y on ADS1015 inputs A0, A1, A2, A3 (`0x48`) | SDA / SCL (without an ADS1015: A0, A1, A2, A3) | A0, A1, A2, A3 |
 | Motor driver PWM1, PWM2 | 9, 10 | 33, 15 |
 | Encoder A, B | 11, 12 | 14, 32 |
 | SD card | built in (SPI1, CS GP23) | built in (CS 5) |
