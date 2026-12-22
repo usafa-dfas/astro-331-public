@@ -291,9 +291,23 @@ void xbeeLinkTest() {
 // Interactive checks:
 /*---------------------------------------------------------------------------------------------*/
 
+// Change the wheel throttle gradually instead of all at once, to limit the current it draws.
+// Throttle is -1.0 (full backward) to +1.0 (full forward).
+void rampThrottleTo(float target) {
+  static float throttle = 0.0;                         // remembers the present throttle
+  const float step = THROTTLE_RAMP_PER_S * 0.01;       // change allowed every 10 ms
+  while (throttle != target) {
+    if (fabs(target - throttle) <= step) throttle = target;   // close enough: finish exactly
+    else if (target > throttle) throttle += step;
+    else throttle -= step;
+    motor.setOutput(throttle);
+    delay(10);
+  }
+}
+
 // Menu 'm': run the wheel forward then backward and check the encoder counts both ways.
 void checkMotorAndEncoder() {
-  Serial.println("[CAUTION] The reaction wheel will spin for about 6 s. Press Enter to start, or wait 10 s to cancel.");
+  Serial.println("[CAUTION] The reaction wheel will spin for about 20 s. Press Enter to start, or wait 10 s to cancel.");
   if (waitForKey(10000) == 0) {
     Serial.println("[INFO] Motor check cancelled.");
     return;
@@ -302,12 +316,12 @@ void checkMotorAndEncoder() {
   const char *label[] = {"+50%", "-50%", "+100%"};
   long counts[3];
   for (int i = 0; i < 3; i++) {
-    motor.setOutput(throttle[i]);
-    delay(500);                                        // let the wheel reach speed
+    rampThrottleTo(throttle[i]);
+    delay(2000);                                       // let the wheel reach a steady speed
     long before = readEncoder();
     delay(1000);                                       // count for exactly 1 s
     counts[i] = readEncoder() - before;
-    motor.setOutput(0);
+    rampThrottleTo(0);
     delay(1000);                                       // let the wheel stop
     float rpm = counts[i] * 60.0 / ENCODER_COUNTS_PER_WHEEL_REV;
     Serial.print("         ");
@@ -319,7 +333,7 @@ void checkMotorAndEncoder() {
     Serial.println(" RPM");
   }
   if (counts[0] == 0 && counts[1] == 0) {
-    report("FAIL", "Motor / encoder", "no encoder counts. Did the wheel turn? Check encoder wires and 3.3 V.");
+    report("FAIL", "Motor / encoder", "no encoder counts. Did the wheel turn? Check the encoder wires and its power.");
   } else if ((counts[0] > 0) == (counts[1] > 0)) {
     report("FAIL", "Motor / encoder", "counts have the same sign both ways. Check the motor or encoder wiring.");
   } else {
@@ -368,7 +382,7 @@ void runQuickChecks() {
   Serial.println("\n[INFO] Quick checks on " KESTRELSAT_BOARD ":");
   checkI2CBus();
   checkINA238(inaSolar, INA238_SOLAR_ADDR, "INA238 solar (0x40)", 0.5);
-  checkINA238(inaBattery, INA238_BATTERY_ADDR, "INA238 battery (0x41)", 3.0);
+  checkINA238(inaBattery, INA238_BATTERY_ADDR, "INA238 battery (0x41)", 10.0);  // motor starts can exceed 3 A
   checkIMU();
   checkSD();
   checkSunSensors();
