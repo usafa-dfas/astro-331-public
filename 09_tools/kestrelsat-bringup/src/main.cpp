@@ -133,7 +133,7 @@ void checkI2CBus() {
 }
 
 // Start one INA238 and print a voltage and current reading.
-void checkINA238(Adafruit_INA238 &ina, uint8_t address, const char *name, float maxCurrent_A) {
+void checkINA238(Adafruit_INA238 &ina, uint8_t address, const char *name, float maxCurrent_A, int currentSign) {
   if (!ina.begin(address, &Wire)) {
     report("FAIL", name, "no INA238 at 0x" + String(address, HEX) + ". Check wiring and address jumper.");
     return;
@@ -142,7 +142,7 @@ void checkINA238(Adafruit_INA238 &ina, uint8_t address, const char *name, float 
   ina.setAveragingCount(INA2XX_COUNT_16);
   delay(50);
   float volts = ina.getBusVoltage_V();
-  float milliamps = ina.getCurrent_mA();
+  float milliamps = currentSign * ina.getCurrent_mA();   // sign: see bringup_pins.h
   report("PASS", name, String(volts, 3) + " V, " + String(milliamps, 1) + " mA");
 }
 
@@ -387,9 +387,9 @@ void streamPower() {
   for (int i = 0; i < 20; i++) {
     Serial.print("solar ");
     Serial.print(inaSolar.getBusVoltage_V(), 3);   Serial.print(" V ");
-    Serial.print(inaSolar.getCurrent_mA(), 1);     Serial.print(" mA | battery ");
+    Serial.print(SOLAR_CURRENT_SIGN * inaSolar.getCurrent_mA(), 1);     Serial.print(" mA | battery ");
     Serial.print(inaBattery.getBusVoltage_V(), 3); Serial.print(" V ");
-    Serial.print(inaBattery.getCurrent_mA(), 1);   Serial.println(" mA");
+    Serial.print(BATTERY_CURRENT_SIGN * inaBattery.getCurrent_mA(), 1);   Serial.println(" mA");
     delay(500);
   }
 }
@@ -410,8 +410,8 @@ void runQuickChecks() {
   numPass = numFail = numWarn = 0;
   Serial.println("\n[INFO] Quick checks on " KESTRELSAT_BOARD ":");
   checkI2CBus();
-  checkINA238(inaSolar, INA238_SOLAR_ADDR, "INA238 solar (0x40)", 0.5);
-  checkINA238(inaBattery, INA238_BATTERY_ADDR, "INA238 battery (0x44)", 10.0);  // motor starts can exceed 3 A
+  checkINA238(inaSolar, INA238_SOLAR_ADDR, "INA238 solar (0x40)", 0.5, SOLAR_CURRENT_SIGN);
+  checkINA238(inaBattery, INA238_BATTERY_ADDR, "INA238 battery (0x44)", 10.0, BATTERY_CURRENT_SIGN);  // motor starts can exceed 3 A
   checkIMU();
   checkSD();
   checkSunSensors();
