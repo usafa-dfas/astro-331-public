@@ -68,6 +68,13 @@
 #define IMU_ADDR_AD0_HIGH   0x69   // ICM-20948 (the lab code uses AD0 = 1)
 #define MAX17048_ADDR       0x36   // fuel gauge on the ESP32 Thing Plus only
 
-// Reaction wheel constants (from the Lab 7 code)
-#define ENCODER_COUNTS_PER_WHEEL_REV  (64 * 10)   // 64 counts per motor rev x 10:1 gearbox
+// Reaction wheel encoder counts for one turn of the wheel = motor counts x gear ratio.
+//   Pololu 4802 (6 V, 25D):   48 x 9.68 = 464.64
+//   Pololu 4758 (12 V, 37D):  64 x 10   = 640   (older kits: change the number below)
+#define ENCODER_COUNTS_PER_WHEEL_REV  464.64
+
+// Throttle ramp: how fast the throttle may change, in fraction of full throttle per second.
+// 0.5 means 2 s from stopped to full. A sudden full-throttle start of the 4802 can draw about
+// 5 A, more than the 3 A that the 5 V supply is rated for.
+#define THROTTLE_RAMP_PER_S  0.5
 #define XBEE_BAUD           115200  // set by the new XCTU profiles (BD = 7)

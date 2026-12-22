@@ -19,7 +19,7 @@ peripheral, one at a time, on the **Feather RP2040 Adalogger** (default) or the
 | `a` | Run the quick checks again |
 | `x` | Read the KestrelSAT XBee settings with `+++` / `AT` commands. Proves both XBee wires work, and shows whether the new profile (115200 baud) is loaded |
 | `u` | Link test: sends `bring-up hello N` over XBee each second and prints anything the ground sends back |
-| `m` | Spins the reaction wheel at +50 %, -50 % and +100 % and checks the encoder counts both ways |
+| `m` | Spins the reaction wheel at +50 %, -50 % and +100 % (about 20 s, with gradual speed changes) and checks the encoder counts both ways |
 | `s` | Sun sensor readings for 10 s |
 | `p` | Solar and battery voltage and current for 10 s |
 
@@ -38,6 +38,15 @@ All pins are 3.3 V. These pin choices are proposed; change them in
 | Encoder A, B | 11, 12 | 14, 32 |
 | SD card | built in (SPI1, CS GP23) | built in (CS 5) |
 | Camera CS (Lab 5) | 25 | 12 |
+
+**Encoder power (Pololu 4802 motor).** The encoder needs at least 3.5 V, and its A and B
+outputs swing up to whatever voltage powers it. Power it from 5 V and put a 5 V to 3.3 V level
+shifter between A / B and pins 11 / 12. Never connect 5 V encoder outputs straight to the
+Adalogger. On the motor's own leads, green is encoder ground and blue is encoder power; the
+extension cable used in the labs has different colors.
+
+For a kit with the older Pololu 4758 motor, set `ENCODER_COUNTS_PER_WHEEL_REV` to 640 in
+`include/bringup_pins.h`.
 
 The battery INA238 needs its A0 address jumper set so it answers at `0x41`.
 
