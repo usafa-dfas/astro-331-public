@@ -394,7 +394,7 @@ def draw(level, height=880, fs=1.0):
     cv.pill(zx + 18 + text_w("2.4 GHz RF link", 10 * fs, "SemiBold") / 2 + 6, 170, "2.4 GHz RF link", C["rf"], 10)
 
     # ------------------------------------------------ notes panel
-    addr = [("0x40", "Solar power monitor", 2), ("0x41", "Battery power monitor", 5),
+    addr = [("0x40", "Solar power monitor", 2), ("0x44", "Battery power monitor", 5),
             ("0x48", "Sun sensor ADC", 14), ("0x69", "IMU", 13)]
     y0, dy = Y(178) + 46 * fs, (Y(325) - Y(178) - 56 * fs) / 3.4
     for i, (a, nm, n) in enumerate(addr):

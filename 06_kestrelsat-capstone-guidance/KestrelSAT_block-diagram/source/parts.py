@@ -36,7 +36,7 @@ PARTS = {
          specs=["1 cell in series, 3 in parallel", "3.0–4.2 V, 3.7 V nominal", "Protection on power manager"],
          links=[]),
  5: dict(func="Battery Power Monitor", name="INA238 V/I/P monitor", pn="Adafruit 6349",
-         iface="I²C 0x41 (A0 jumper)",
+         iface="I²C 0x44 (A1 jumper closed)",
          specs=["0–85 V bus, 15 mΩ shunt", "16-bit ADC, up to 10 A", "Reads V, I, P in/out of battery"],
          links=[("Product", "https://www.adafruit.com/product/6349"),
                 ("Datasheet", "https://www.ti.com/lit/ds/symlink/ina238.pdf"),

@@ -239,7 +239,7 @@
 <text x="945.0" y="244.0" font-family="'JetBrains Mono', monospace" font-size="13.20" font-weight="700" fill="#0F172A" text-anchor="start" >0x40</text>
 <text x="995.6" y="244.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.20" font-weight="500" fill="#1F2937" text-anchor="start" >Solar power monitor</text>
 <text x="1129.5" y="244.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.10" font-weight="400" fill="#6B7280" text-anchor="start" >(2)</text>
-<text x="945.0" y="269.4" font-family="'JetBrains Mono', monospace" font-size="13.20" font-weight="700" fill="#0F172A" text-anchor="start" >0x41</text>
+<text x="945.0" y="269.4" font-family="'JetBrains Mono', monospace" font-size="13.20" font-weight="700" fill="#0F172A" text-anchor="start" >0x44</text>
 <text x="995.6" y="269.4" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.20" font-weight="500" fill="#1F2937" text-anchor="start" >Battery power monitor</text>
 <text x="1142.4" y="269.4" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.10" font-weight="400" fill="#6B7280" text-anchor="start" >(5)</text>
 <text x="945.0" y="294.8" font-family="'JetBrains Mono', monospace" font-size="13.20" font-weight="700" fill="#0F172A" text-anchor="start" >0x48</text>
