@@ -43,10 +43,10 @@ Rules:
 
 | Type | Sent when | Fields |
 | --- | --- | --- |
-| `HB` | Heartbeat: every 1 s while no test is running | `up_s`, `mode`, `bat_V` |
+| `HB` | Heartbeat: every 1 s while no test is running | `up_s` (seconds since start), and others as needed, such as `bat_V` |
 | `ACK` | A command was received and accepted | `cmd`, and `arg` (its first argument) if it had one |
 | `ERR` | A command was received but refused | `cmd`, `msg` |
-| `ST` | Reply to the status command | `up_s`, `bat_V`, `sent`, and others as needed |
+| `ST` | Reply to the status command | `up_s`, and others as needed, such as `bat_V` |
 | `TP` | One test point of a lab test. **These are what the GCS plots** | Chosen by the test |
 | `LT` | One packet of a link-test burst | `tp`, `k`, `n`, `pad` |
 | `FI`, `FS`, `FD`, `FE` | SD card file list and download | To be defined when that feature is built |
@@ -75,7 +75,7 @@ number, so commands never clash when you combine labs for the capstone.
 | `5,<file>` | Download a file | All |
 | `6,<file>,<offset>,<length>` | Resend part of a file (sent by the GCS, not by you) | All |
 | `30` | EPS test | 3 |
-| `40,<test point>` | Link-test burst: 100 packets at 20 per second | 4 and later |
+| `40,<test point>` | Link-test burst: 100 packets at 20 per second. `40,<test point>,<packets>,<length>` changes the number and length of the packets | 4 and later |
 | `60` | Attitude determination test | 6, 7 |
 | `70`, `71` | Reaction wheel tests A and B | 7 |
 | `72,<percent>` | Set the wheel throttle | 7 |
