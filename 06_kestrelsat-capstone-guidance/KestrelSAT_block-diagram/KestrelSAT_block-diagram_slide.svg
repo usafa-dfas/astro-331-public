@@ -192,8 +192,8 @@
 <rect x="570" y="723.9" width="180" height="5" rx="2" fill="#155E75"/>
 <text x="660.0" y="768.6" font-family="Inter, Arial, sans-serif" font-size="18.70" font-weight="700" fill="#1F2937" text-anchor="middle">IMU (Attitude</text>
 <text x="660.0" y="792.5" font-family="Inter, Arial, sans-serif" font-size="18.70" font-weight="700" fill="#1F2937" text-anchor="middle">Sensor)</text>
-<text x="660.0" y="815.6" font-family="Inter, Arial, sans-serif" font-size="14.85" font-weight="400" fill="#4B5563" text-anchor="middle">BNO085 9-DoF</text>
-<text x="660.0" y="834.6" font-family="Inter, Arial, sans-serif" font-size="14.85" font-weight="400" fill="#4B5563" text-anchor="middle">orientation IMU</text>
+<text x="660.0" y="815.6" font-family="Inter, Arial, sans-serif" font-size="14.85" font-weight="400" fill="#4B5563" text-anchor="middle">ICM-20948 9-DoF</text>
+<text x="660.0" y="834.6" font-family="Inter, Arial, sans-serif" font-size="14.85" font-weight="400" fill="#4B5563" text-anchor="middle">IMU breakout (Qwiic)</text>
 <rect x="795" y="723.9" width="180" height="135.9" rx="8" fill="#FFFFFF" stroke="#155E75" stroke-width="1.6" filter="url(#shadow)"/>
 <rect x="795" y="723.9" width="180" height="5" rx="2" fill="#155E75"/>
 <text x="885.0" y="780.6" font-family="Inter, Arial, sans-serif" font-size="18.70" font-weight="700" fill="#1F2937" text-anchor="middle">Sun Sensor ADC</text>
@@ -244,7 +244,7 @@
 <text x="945.0" y="294.8" font-family="'JetBrains Mono', monospace" font-size="13.20" font-weight="700" fill="#0F172A" text-anchor="start" >0x48</text>
 <text x="995.6" y="294.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.20" font-weight="500" fill="#1F2937" text-anchor="start" >Sun sensor ADC</text>
 <text x="1105.0" y="294.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.10" font-weight="400" fill="#6B7280" text-anchor="start" >(14)</text>
-<text x="945.0" y="320.2" font-family="'JetBrains Mono', monospace" font-size="13.20" font-weight="700" fill="#0F172A" text-anchor="start" >0x4A</text>
+<text x="945.0" y="320.2" font-family="'JetBrains Mono', monospace" font-size="13.20" font-weight="700" fill="#0F172A" text-anchor="start" >0x69</text>
 <text x="995.6" y="320.2" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.20" font-weight="500" fill="#1F2937" text-anchor="start" >IMU</text>
 <text x="1027.1" y="320.2" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.10" font-weight="400" fill="#6B7280" text-anchor="start" >(13)</text>
 <text x="1180.4" y="244.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.20" font-weight="400" fill="#1F2937" text-anchor="start" >•  All grounds are common.</text>
@@ -296,7 +296,7 @@
 <a href="https://www.pololu.com/product/4802" target="_blank"><rect x="1250" y="428.9" width="200" height="161.1" fill="#000" fill-opacity="0"/></a>
 <circle cx="572" cy="725.9" r="11.0" fill="#155E75" stroke="#FFFFFF" stroke-width="2"/>
 <text x="572.0" y="730.3" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.65" font-weight="700" fill="#FFFFFF" text-anchor="middle" >13</text>
-<a href="https://www.adafruit.com/product/4754" target="_blank"><rect x="570" y="723.9" width="180" height="135.9" fill="#000" fill-opacity="0"/></a>
+<a href="https://www.sparkfun.com/sparkfun-9dof-imu-breakout-icm-20948-qwiic.html" target="_blank"><rect x="570" y="723.9" width="180" height="135.9" fill="#000" fill-opacity="0"/></a>
 <circle cx="797" cy="725.9" r="11.0" fill="#155E75" stroke="#FFFFFF" stroke-width="2"/>
 <text x="797.0" y="730.3" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.65" font-weight="700" fill="#FFFFFF" text-anchor="middle" >14</text>
 <a href="https://www.adafruit.com/product/1083" target="_blank"><rect x="795" y="723.9" width="180" height="135.9" fill="#000" fill-opacity="0"/></a>
