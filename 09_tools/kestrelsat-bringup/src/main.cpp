@@ -19,6 +19,7 @@
 #include <SPI.h>                  // SPI: SD card
 #include <SdFat.h>                // SD card file system
 #include <Adafruit_INA238.h>      // voltage / current sensors
+#include <Adafruit_ADS1X15.h>     // ADS1015 analog-to-digital converter (sun sensors)
 #include <ICM_20948.h>            // IMU (gyro, accelerometer, magnetometer)
 #include <TB9051FTGMotorCarrier.h> // reaction wheel motor driver
 #include "bringup_pins.h"         // every pin number, for both boards
@@ -32,6 +33,8 @@
 SdFat sd;                                         // SD card
 Adafruit_INA238 inaSolar;                         // solar panel V and I
 Adafruit_INA238 inaBattery;                       // battery V and I
+Adafruit_ADS1015 ads;                             // sun sensor ADC
+bool adsFound = false;                            // true if the ADS1015 answered
 ICM_20948_I2C imu;                                // IMU
 TB9051FTGMotorCarrier motor{MOTOR_PWM_1_PIN, MOTOR_PWM_2_PIN};
 
@@ -183,16 +186,41 @@ void checkSD() {
   else report("FAIL", "SD card", "read back \"" + readBack + "\"");
 }
 
-// Read the four sun sensors once (12-bit: 0 = dark, 4095 = full scale).
+// Print-ready sun sensor voltages read by the ADS1015 (its inputs A0-A3 = +X, +Y, -X, -Y).
+String readSunSensorsADS() {
+  String line = "";
+  const char *label[] = {"+X ", "  +Y ", "  -X ", "  -Y "};
+  for (int i = 0; i < 4; i++) {
+    line += label[i] + String(ads.computeVolts(ads.readADC_SingleEnded(i)), 3);
+  }
+  return line + " V";
+}
+
+// The same, but read by the MCU's own analog pins A0-A3 (12-bit: 4095 counts = 3.3 V).
+String readSunSensorsMCU() {
+  String line = "";
+  const char *label[] = {"+X ", "  +Y ", "  -X ", "  -Y "};
+  const int pin[] = {SUN_PLUS_X_PIN, SUN_PLUS_Y_PIN, SUN_MINUS_X_PIN, SUN_MINUS_Y_PIN};
+  for (int i = 0; i < 4; i++) {
+    line += label[i] + String(analogRead(pin[i]) * 3.3 / 4095, 3);
+  }
+  return line + " V";
+}
+
+// Read the sun sensors once. They may be wired to the ADS1015 or to the MCU's analog pins.
+// Unconnected inputs still show some voltage, so only shining a light on each sensor (menu
+// 's') proves they work. That is why this check reports INFO and not PASS.
 void checkSunSensors() {
   analogReadResolution(12);
-  int plusX = analogRead(SUN_PLUS_X_PIN), plusY = analogRead(SUN_PLUS_Y_PIN);
-  int minusX = analogRead(SUN_MINUS_X_PIN), minusY = analogRead(SUN_MINUS_Y_PIN);
-  String values = "+X " + String(plusX) + ", +Y " + String(plusY) +
-                  ", -X " + String(minusX) + ", -Y " + String(minusY);
-  // All four reading 0 usually means the 3.3 V supply to the sensors is missing.
-  if (plusX + plusY + minusX + minusY == 0) report("WARN", "Sun sensors", values + " (all zero: check 3.3 V)");
-  else report("PASS", "Sun sensors", values + " (shine a light on each and use menu 's')");
+  adsFound = ads.begin(ADS1015_ADDR, &Wire);
+  if (adsFound) {
+    ads.setGain(GAIN_ONE);                   // measures up to 4.096 V, enough for 3.3 V signals
+    Serial.println("[INFO] Sun sensors, ADS1015 (0x48): " + readSunSensorsADS());
+  } else {
+    Serial.println("[INFO] Sun sensors: no ADS1015 at 0x48");
+  }
+  Serial.println("[INFO] Sun sensors, MCU pins A0-A3: " + readSunSensorsMCU());
+  Serial.println("[INFO] Use menu 's' and shine a light on each sensor to test them.");
 }
 
 /*---------------------------------------------------------------------------------------------*/
@@ -341,18 +369,19 @@ void checkMotorAndEncoder() {
   }
 }
 
-// Menu 's' and 'p': print live readings for 10 s.
+// Menu 's': print the sun sensors twice a second until the user presses Enter.
 void streamSunSensors() {
-  Serial.println("[INFO] Sun sensors for 10 s (+X, +Y, -X, -Y):");
-  for (int i = 0; i < 20; i++) {
-    Serial.print(analogRead(SUN_PLUS_X_PIN));  Serial.print(", ");
-    Serial.print(analogRead(SUN_PLUS_Y_PIN));  Serial.print(", ");
-    Serial.print(analogRead(SUN_MINUS_X_PIN)); Serial.print(", ");
-    Serial.println(analogRead(SUN_MINUS_Y_PIN));
+  Serial.println("[INFO] Shine a light on each sensor. Press Enter to stop.");
+  while (!Serial.available()) {
+    if (adsFound) Serial.print("ADS1015: " + readSunSensorsADS() + "  |  ");
+    Serial.println("MCU pins: " + readSunSensorsMCU());
     delay(500);
   }
+  waitForKey(0);                             // clear what the user typed
+  Serial.println("[INFO] Sun sensor readings stopped.");
 }
 
+// Menu 'p': print solar and battery readings for 10 s.
 void streamPower() {
   Serial.println("[INFO] Power for 10 s. Battery current: + = charging, - = discharging.");
   for (int i = 0; i < 20; i++) {
@@ -372,7 +401,7 @@ void showMenu() {
   Serial.println("  x  Read the KestrelSAT XBee settings (tests both XBee wires)");
   Serial.println("  u  XBee link test: send to the ground, show what comes back");
   Serial.println("  m  Spin the reaction wheel and check the encoder");
-  Serial.println("  s  Show sun sensor readings for 10 s");
+  Serial.println("  s  Show sun sensor readings until you press Enter");
   Serial.println("  p  Show solar and battery power for 10 s");
   Serial.println("--------------------------------------------------");
 }
@@ -382,7 +411,7 @@ void runQuickChecks() {
   Serial.println("\n[INFO] Quick checks on " KESTRELSAT_BOARD ":");
   checkI2CBus();
   checkINA238(inaSolar, INA238_SOLAR_ADDR, "INA238 solar (0x40)", 0.5);
-  checkINA238(inaBattery, INA238_BATTERY_ADDR, "INA238 battery (0x41)", 10.0);  // motor starts can exceed 3 A
+  checkINA238(inaBattery, INA238_BATTERY_ADDR, "INA238 battery (0x44)", 10.0);  // motor starts can exceed 3 A
   checkIMU();
   checkSD();
   checkSunSensors();
