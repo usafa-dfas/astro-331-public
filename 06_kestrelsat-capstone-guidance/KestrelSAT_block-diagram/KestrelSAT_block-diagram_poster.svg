@@ -36,7 +36,6 @@
 <path d="M690.0,382.1 L690.0,338.0" fill="none" stroke="#DC2626" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1150.0,382.1 L1150.0,462.0" fill="none" stroke="#DC2626" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1180.0,382.1 L1180.0,462.0" fill="none" stroke="#DC2626" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1420.0,382.1 L1420.0,462.0" fill="none" stroke="#DC2626" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M575.0,680.1 L535.0,680.1 L535.0,268.8 L470.0,268.8" fill="none" stroke="#FFFFFF" stroke-width="17.4" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M575.0,674.7 L540.4,674.7 L540.4,263.4 L470.0,263.4" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M575.0,678.3 L536.8,678.3 L536.8,267.0 L470.0,267.0" fill="none" stroke="#E11D48" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
@@ -63,6 +62,7 @@
 <path d="M860.0,569.3 L1000.0,569.3" fill="none" stroke="#DB2777" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1330.0,652.7 L1330.0,700.4 L975.0,700.4 L975.0,633.6 L860.0,633.6" fill="none" stroke="#0891B2" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1344.0,652.7 L1344.0,717.1 L961.0,717.1 L961.0,650.3 L860.0,650.3" fill="none" stroke="#0891B2" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M860.0,679.0 L947.0,679.0 L947.0,733.8 L1358.0,733.8 L1358.0,652.7" fill="none" stroke="#9F1239" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1200.0,540.7 L1250.0,540.7" fill="none" stroke="#374151" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1200.0,559.7 L1250.0,559.7" fill="none" stroke="#374151" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1450.0,555.0 L1475.0,555.0" fill="none" stroke="#6B7280" stroke-width="8" stroke-linejoin="round" stroke-linecap="butt"/>
@@ -175,7 +175,7 @@
 <text x="292.0" y="859.5" font-family="Inter, Arial, sans-serif" font-size="14.50" font-weight="700" fill="#1F2937" text-anchor="start">Battery Power Monitor</text>
 <text x="292.0" y="878.1" font-family="Inter, Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4B5563" text-anchor="start">INA238 V/I/P monitor</text>
 <text x="292.0" y="894.3" font-family="JetBrains Mono, monospace" font-size="10.00" font-weight="500" fill="#9A3412" text-anchor="start">Adafruit 6349</text>
-<text x="292.0" y="907.1" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#6B7280" text-anchor="start">I²C 0x41 (A0 jumper)</text>
+<text x="292.0" y="907.1" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#6B7280" text-anchor="start">I²C 0x44 (A1 jumper closed)</text>
 <text x="292.0" y="919.9" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• 0–85 V bus, 15 mΩ shunt</text>
 <text x="292.0" y="932.7" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• 16-bit ADC, up to 10 A</text>
 <text x="292.0" y="945.5" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• Reads V, I, P in/out of battery</text>
@@ -223,7 +223,7 @@
 <text x="1262.0" y="527.5" font-family="Inter, Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4B5563" text-anchor="start">9.7:1 25D HP 6 V gearmotor +</text>
 <text x="1262.0" y="542.2" font-family="Inter, Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4B5563" text-anchor="start">encoder</text>
 <text x="1262.0" y="558.4" font-family="JetBrains Mono, monospace" font-size="10.00" font-weight="500" fill="#155E75" text-anchor="start">Pololu 4802</text>
-<text x="1262.0" y="571.2" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#6B7280" text-anchor="start">Quadrature encoder A / B</text>
+<text x="1262.0" y="571.2" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#6B7280" text-anchor="start">Encoder A / B, encoder on 3.3 V</text>
 <text x="1262.0" y="584.0" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• 1000 RPM no-load at 6 V</text>
 <text x="1262.0" y="596.8" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• 48 CPR Hall encoder (464.64</text>
 <text x="1262.0" y="609.6" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">   counts/output rev)</text>
@@ -252,13 +252,15 @@
 <text x="807.0" y="950.5" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• Programmable gain</text>
 <rect x="1015" y="811.3" width="165" height="160.9" rx="8" fill="#FFFFFF" stroke="#155E75" stroke-width="1.6" filter="url(#shadow)"/>
 <rect x="1015" y="811.3" width="165" height="5" rx="2" fill="#155E75"/>
-<text x="1027.0" y="856.2" font-family="Inter, Arial, sans-serif" font-size="14.50" font-weight="700" fill="#1F2937" text-anchor="start">Sun Sensors</text>
-<text x="1027.0" y="874.7" font-family="Inter, Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4B5563" text-anchor="start">4× phototransistor +</text>
-<text x="1027.0" y="889.4" font-family="Inter, Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4B5563" text-anchor="start">resistor</text>
-<text x="1027.0" y="905.7" font-family="JetBrains Mono, monospace" font-size="10.00" font-weight="500" fill="#155E75" text-anchor="start">+X · −X · +Y · −Y faces</text>
-<text x="1027.0" y="918.5" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#6B7280" text-anchor="start">Analog 0–3.3 V</text>
-<text x="1027.0" y="931.3" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• Output voltage rises with</text>
-<text x="1027.0" y="944.1" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">   light</text>
+<text x="1027.0" y="843.4" font-family="Inter, Arial, sans-serif" font-size="14.50" font-weight="700" fill="#1F2937" text-anchor="start">Sun Sensors</text>
+<text x="1027.0" y="861.9" font-family="Inter, Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4B5563" text-anchor="start">4× phototransistor, 1 kΩ</text>
+<text x="1027.0" y="876.6" font-family="Inter, Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4B5563" text-anchor="start">to GND</text>
+<text x="1027.0" y="892.9" font-family="JetBrains Mono, monospace" font-size="10.00" font-weight="500" fill="#155E75" text-anchor="start">BPT-NPG3C1</text>
+<text x="1027.0" y="905.7" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#6B7280" text-anchor="start">+X→A0 · +Y→A1 · −X→A2 ·</text>
+<text x="1027.0" y="918.5" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#6B7280" text-anchor="start">−Y→A3</text>
+<text x="1027.0" y="931.3" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• Powered by the ADC board</text>
+<text x="1027.0" y="944.1" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">   (3.3 V)</text>
+<text x="1027.0" y="956.9" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• Output rises with light</text>
 <rect x="1235" y="811.3" width="220" height="160.9" rx="8" fill="#FFFFFF" stroke="#6B21A8" stroke-width="1.6" filter="url(#shadow)"/>
 <rect x="1235" y="811.3" width="220" height="5" rx="2" fill="#6B21A8"/>
 <text x="1247.0" y="849.8" font-family="Inter, Arial, sans-serif" font-size="14.50" font-weight="700" fill="#1F2937" text-anchor="start">Payload Camera</text>
@@ -274,7 +276,6 @@
 <circle cx="690.0" cy="382.1" r="4.2" fill="#DC2626"/>
 <circle cx="1150.0" cy="382.1" r="4.2" fill="#DC2626"/>
 <circle cx="1180.0" cy="382.1" r="4.2" fill="#DC2626"/>
-<circle cx="1420.0" cy="382.1" r="4.2" fill="#DC2626"/>
 <text x="861.0" y="425.3" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10.00" font-weight="700" fill="#DC2626" text-anchor="start" >Diode</text>
 <rect x="971.2" y="373.6" width="57.5" height="17.0" rx="8.5" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.2"/>
 <text x="1000.0" y="386.1" font-family="Inter, Arial, sans-serif" font-size="11.00" font-weight="600" fill="#DC2626" text-anchor="middle">+5 V bus</text>
@@ -289,7 +290,6 @@
 <text x="696.0" y="364.2" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="9.50" font-weight="700" fill="#DC2626" text-anchor="start" >5 V</text>
 <text x="1146.0" y="457.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="9.00" font-weight="700" fill="#DC2626" text-anchor="end" >VIN</text>
 <text x="1186.0" y="457.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="9.00" font-weight="700" fill="#DC2626" text-anchor="start" >VCC</text>
-<text x="1426.0" y="457.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="9.00" font-weight="700" fill="#DC2626" text-anchor="start" >ENC VCC</text>
 <text x="1462.0" y="887.2" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="9.50" font-weight="700" fill="#DC2626" text-anchor="start" >5 V</text>
 <g transform="translate(535.0 590.7) rotate(-90)"><rect x="-24.5" y="-8.0" width="49.0" height="16.0" rx="8.0" fill="#FFF" stroke="#111827" stroke-width="1.1"/><text x="0" y="3.6" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="700" fill="#111827" text-anchor="middle">I²C · QT</text></g>
 <rect x="779.0" y="351.4" width="90.0" height="16.0" rx="8.0" fill="#FFFFFF" stroke="#059669" stroke-width="1.2"/>
@@ -298,6 +298,9 @@
 <text x="962.0" y="564.5" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="600" fill="#DB2777" text-anchor="middle">PWM</text>
 <rect x="1122.3" y="700.8" width="75.4" height="16.0" rx="8.0" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
 <text x="1160.0" y="712.4" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="600" fill="#0891B2" text-anchor="middle">Encoder A / B</text>
+<rect x="1233.0" y="726.0" width="34.0" height="15.5" rx="7.8" fill="#FFFFFF" stroke="#9F1239" stroke-width="1.2"/>
+<text x="1250.0" y="737.2" font-family="Inter, Arial, sans-serif" font-size="9.50" font-weight="600" fill="#9F1239" text-anchor="middle">3.3 V</text>
+<text x="866.0" y="691.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="9.50" font-weight="600" fill="#9F1239" text-anchor="start" >3V3 out</text>
 <text x="866.0" y="548.6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="9.50" font-weight="600" fill="#DB2777" text-anchor="start" >GP9 → PWM1</text>
 <text x="866.0" y="581.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="9.50" font-weight="600" fill="#DB2777" text-anchor="start" >GP10 → PWM2</text>
 <text x="866.0" y="629.6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="9.50" font-weight="600" fill="#0891B2" text-anchor="start" >GP11 ← A</text>
@@ -316,7 +319,7 @@
 <text x="945.0" y="229.0" font-family="'JetBrains Mono', monospace" font-size="12.00" font-weight="700" fill="#0F172A" text-anchor="start" >0x40</text>
 <text x="991.0" y="229.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.00" font-weight="500" fill="#1F2937" text-anchor="start" >Solar power monitor</text>
 <text x="1112.8" y="229.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="400" fill="#6B7280" text-anchor="start" >(2)</text>
-<text x="945.0" y="264.1" font-family="'JetBrains Mono', monospace" font-size="12.00" font-weight="700" fill="#0F172A" text-anchor="start" >0x41</text>
+<text x="945.0" y="264.1" font-family="'JetBrains Mono', monospace" font-size="12.00" font-weight="700" fill="#0F172A" text-anchor="start" >0x44</text>
 <text x="991.0" y="264.1" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.00" font-weight="500" fill="#1F2937" text-anchor="start" >Battery power monitor</text>
 <text x="1124.5" y="264.1" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="400" fill="#6B7280" text-anchor="start" >(5)</text>
 <text x="945.0" y="299.1" font-family="'JetBrains Mono', monospace" font-size="12.00" font-weight="700" fill="#0F172A" text-anchor="start" >0x48</text>
@@ -398,28 +401,30 @@
 <text x="1044.0" y="31.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.50" font-weight="700" fill="#334155" text-anchor="start" letter-spacing="1.2">WIRING KEY</text>
 <path d="M1046.0,54.0 L1078.0,54.0" stroke="#DC2626" stroke-width="3.6" stroke-linecap="round"/>
 <text x="1088.0" y="58.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >+5 V bus</text>
-<path d="M1046.0,74.5 L1078.0,74.5" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round"/>
-<text x="1088.0" y="78.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >Battery</text>
-<path d="M1046.0,95.0 L1078.0,95.0" stroke="#D97706" stroke-width="3.2" stroke-linecap="round"/>
-<text x="1088.0" y="99.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >Solar array</text>
-<path d="M1046.0,115.5 L1078.0,115.5" stroke="#374151" stroke-width="3.4" stroke-linecap="round"/>
-<text x="1088.0" y="119.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >Motor drive</text>
+<path d="M1046.0,70.4 L1078.0,70.4" stroke="#9F1239" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1088.0" y="74.4" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >+3.3 V</text>
+<path d="M1046.0,86.8 L1078.0,86.8" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round"/>
+<text x="1088.0" y="90.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >Battery</text>
+<path d="M1046.0,103.2 L1078.0,103.2" stroke="#D97706" stroke-width="3.2" stroke-linecap="round"/>
+<text x="1088.0" y="107.2" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >Solar array</text>
+<path d="M1046.0,119.6 L1078.0,119.6" stroke="#374151" stroke-width="3.4" stroke-linecap="round"/>
+<text x="1088.0" y="123.6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >Motor drive</text>
 <path d="M1221.6666666666667,54.0 L1253.6666666666667,54.0" stroke="#059669" stroke-width="2.2" stroke-linecap="round"/>
 <text x="1263.7" y="58.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >UART serial</text>
-<path d="M1221.6666666666667,74.5 L1253.6666666666667,74.5" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round"/>
-<text x="1263.7" y="78.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >SPI bus</text>
-<path d="M1221.6666666666667,95.0 L1253.6666666666667,95.0" stroke="#DB2777" stroke-width="2.2" stroke-linecap="round"/>
-<text x="1263.7" y="99.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >PWM command</text>
-<path d="M1221.6666666666667,115.5 L1253.6666666666667,115.5" stroke="#0891B2" stroke-width="2.2" stroke-linecap="round"/>
-<text x="1263.7" y="119.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >Encoder A/B</text>
-<path d="M1397.3333333333333,54.0 L1429.3333333333333,54.0" stroke="#65A30D" stroke-width="2.2" stroke-linecap="round"/>
-<text x="1439.3" y="58.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >Analog (sun)</text>
-<path d="M1397.3333333333333,74.5 L1429.3333333333333,74.5" stroke="#475569" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 4"/>
-<text x="1439.3" y="78.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >USB</text>
-<path d="M1397.3333333333333,95.0 L1429.3333333333333,95.0" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 5"/>
-<text x="1439.3" y="99.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >RF link</text>
-<path d="M1413.3,106.5 L1413.3,114.5" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1405.3,114.5 L1421.3,114.5" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1408.3,118.0 L1418.3,118.0" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1411.3,121.5 L1415.3,121.5" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="1439.3" y="119.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >Ground (common)</text></svg>
+<path d="M1221.6666666666667,70.4 L1253.6666666666667,70.4" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round"/>
+<text x="1263.7" y="74.4" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >SPI bus</text>
+<path d="M1221.6666666666667,86.8 L1253.6666666666667,86.8" stroke="#DB2777" stroke-width="2.2" stroke-linecap="round"/>
+<text x="1263.7" y="90.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >PWM command</text>
+<path d="M1221.6666666666667,103.2 L1253.6666666666667,103.2" stroke="#0891B2" stroke-width="2.2" stroke-linecap="round"/>
+<text x="1263.7" y="107.2" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >Encoder A/B</text>
+<path d="M1221.6666666666667,119.6 L1253.6666666666667,119.6" stroke="#65A30D" stroke-width="2.2" stroke-linecap="round"/>
+<text x="1263.7" y="123.6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >Analog (sun)</text>
+<path d="M1397.3333333333333,54.0 L1429.3333333333333,54.0" stroke="#475569" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="1439.3" y="58.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >USB</text>
+<path d="M1397.3333333333333,70.4 L1429.3333333333333,70.4" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 5"/>
+<text x="1439.3" y="74.4" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >RF link</text>
+<path d="M1413.3,77.8 L1413.3,85.8" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1405.3,85.8 L1421.3,85.8" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1408.3,89.3 L1418.3,89.3" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1411.3,92.8 L1415.3,92.8" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1439.3" y="90.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.00" font-weight="500" fill="#1F2937" text-anchor="start" >Ground (common)</text></svg>

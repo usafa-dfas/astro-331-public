@@ -29,7 +29,7 @@ The diagram is generated from `source/` (`cd source && python3 publish.py`), so 
 | 12 | Reaction Wheel | Flywheel on motor output shaft | KestrelSAT flywheel | Spins up or down to turn the satellite | — |
 | 13 | IMU (Attitude Sensor) | ICM-20948 9-DoF IMU breakout (Qwiic) | SparkFun SEN-15335 | Accel ±2–16 g, gyro ±250–2000 °/s; Magnetometer up to ±4900 µT; On-chip digital motion processor (DMP) | [Product](https://www.sparkfun.com/sparkfun-9dof-imu-breakout-icm-20948-qwiic.html), [Datasheet](https://cdn.sparkfun.com/assets/8/4/6/4/2/ds-000189-icm-20948-datasheet-2024.pdf), [Guide](https://learn.sparkfun.com/tutorials/sparkfun-9dof-imu-icm-20948-breakout-hookup-guide) |
 | 14 | Sun Sensor ADC | ADS1015 4-channel 12-bit ADC | Adafruit 1083 | 4 single-ended inputs; 12-bit, up to 3300 samples/s; Programmable gain | [Product](https://www.adafruit.com/product/1083), [Datasheet](https://www.ti.com/lit/ds/symlink/ads1015.pdf) |
-| 15 | Sun Sensors | 4× phototransistor + resistor | +X · −X · +Y · −Y faces | Output voltage rises with light | — |
+| 15 | Sun Sensors | 4× phototransistor, 1 kΩ to GND | BPT-NPG3C1 | Powered by the ADC board (3.3 V); Output rises with light | — |
 | 16 | Payload Camera | Arducam Mega 3MP SPI camera, M12 lens | Arducam B0434 | 2048 × 1536, JPEG / RGB / YUV; 90° diagonal FOV, manual focus; 3.3/5 V, ≈0.6 W working | [Product](https://www.arducam.com/product/mega-3mp-color-rolling-shutter-camera-module-with-m12-lens-for-any-microcontroller/), [Docs](https://docs.arducam.com/Arduino-SPI-camera/MEGA-SPI/MEGA-SPI-Camera/) |
 
 ## Wiring colors
@@ -37,6 +37,7 @@ The diagram is generated from `source/` (`cd source && python3 publish.py`), so 
 | Color | Signal |
 |---|---|
 | Red (thick) | +5 V bus from the power manager, after the power switch |
+| Dark red | +3.3 V from the Adalogger to the motor encoder |
 | Orange | Battery (3.0–4.2 V) |
 | Amber | Solar array (≈6 V) |
 | Black / red / blue / yellow cable | STEMMA QT (Qwiic) I²C: GND / 3.3 V / SDA / SCL |
