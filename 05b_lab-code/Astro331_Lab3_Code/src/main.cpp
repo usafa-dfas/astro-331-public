@@ -1,297 +1,222 @@
-/* Astro331_Lab3_Code.ino
+/* Astro331_Lab3_Code
 * ===========================================================
 * Created by: Lt Col Wyatt Harris, Spring 2026
+* Updated for Spring 2027: RP2040 Adalogger, numbered commands and data lines
 * Description: Use this code IAW Astro 331 Lab 3 instructions.
 * Project: Electrical Power Subsystem (EPS) Lab
-* Libraries:
-*	    adafruit/Adafruit INA237 and INA238 Library@^1.0.3
-*	    greiman/SdFat@^2.3.1
+*
+* How it works:
+*   - Once a second KestrelSAT sends a heartbeat, so the ground knows it is alive.
+*   - The ground sends a command, which is a number. Send 1 to see the menu.
+*   - Command 30 starts the test: ten times a second, KestrelSAT measures the solar array's
+*     current and voltage, sends them to the ground, and saves them on the SD card.
+*   - Command 0 stops the test.
+*
+* Files:
+*   src/main.cpp                 this file: the sensor, the menu and the test
+*   include/link.h               how to send data and read commands
+*   include/sd_files.h           how to save data on the SD card
+*   include/kestrelsat_pins.h    pin numbers and sensor addresses
 * =========================================================== */
 
 /*---------------------------------------------------------------------------------------------*/
 // Library includes:
 /*---------------------------------------------------------------------------------------------*/
 #include <Arduino.h>          // Main Arduino library
-#include <Wire.h>             // libray for I2C communication
-#include <SPI.h>              // SPI communication library
-#include <SdFat.h>            // SD Card library
-#include <Adafruit_INA238.h>
-#include "definitions.h"     // Project definitions (this directory)
-#include "sd_functions.h"     //SD helper functions (this directory)
+#include <Wire.h>             // I2C communication
+#include <Adafruit_INA238.h>  // INA238 voltage and current sensor
+#include "kestrelsat_pins.h"  // Pin numbers and sensor addresses
+#include "link.h"             // Talk to the ground station: say(), tlm, readCommand()
+#include "sd_files.h"         // Save data on the SD card
+#include "status_led.h"       // RGB status LED: setStatusColor()
 
 /*---------------------------------------------------------------------------------------------*/
 // Globals:
 /*---------------------------------------------------------------------------------------------*/
-// Objects:
-FsFile dataFile;   // data file object
+Adafruit_INA238 ina238;                  // solar array voltage and current sensor
+bool sensorFound = false;                // true once the INA238 has answered
 
-// extern FsFile dataFile;
-Adafruit_INA238 ina238 = Adafruit_INA238();
-
-// Variables:
-uint32_t timeNext_testPoint; // time of next test point (ms)
-uint32_t interval_testPoint = 100; // time interval between test points (ms)
-uint32_t timeLastMenuDisplay; // time of last menu display (ms)
-uint32_t interval_menuDisplay = 10000; // interval between menu displays (ms)
-
-const int num_samples_per_testpoint = 40; // number of samples per testpoint to average over
+const unsigned long POINT_INTERVAL = 100;   // time between test points (ms)
 
 /*---------------------------------------------------------------------------------------------*/
-// Function Prototypes (see defintiions after loop()):
+// Function Prototypes (see definitions after loop()):
 /*---------------------------------------------------------------------------------------------*/
-void displayMenu();
-void runTest();
-void initINA238();
+void startSensor();
+void sendHeartbeat();
+void doCommand(const Command &command);
+void showMenu();
+void sendStatus();
+void runEPSTest(const Command &command);
+float arrayVoltage();
+void showReady();
 
 /////////////////////////////////////////////////////////////////////////////////////////////////
 // SETUP:
 /////////////////////////////////////////////////////////////////////////////////////////////////
 void setup() {
-  Serial.begin(115200); // Begin Serial communication with computer
-  while (!Serial) {delay(10);} // Wait for user to open Serial monitor before proceeding
-  Serial.println("[INFO] Hello World!");
+  linkBegin();                      // Start the USB and XBee links
+  pinMode(LED_BUILTIN, OUTPUT);
+  setStatusColor(40, 40, 0);        // yellow = starting
 
-  Wire.begin(); // Initialize I2C communication
+  Wire.begin();                     // Start I2C communication
+  startSensor();
+  startSDCard();
 
-  // Initialize built-in RGB LED (WS2812)
-  #define RGB_BUILTIN  2
-  pinMode(RGB_BUILTIN, OUTPUT);
-  neopixelWrite(RGB_BUILTIN, 255, 255, 0); // Set to green (R=0, G=255, B=0)
-
-  //----------------------------------------------
-  // Initialize SD Card
-  //----------------------------------------------
-  sd_init(SD_CS_PIN);
-  //----------------------------------------------
-
-  //----------------------------------------------
-  // Initialize INA238 Voltage/Current Sensor
-  // ----------------------------------------------
-  initINA238();
-  // ----------------------------------------------
-
-  Serial.println("[INFO] SETUP COMPLETE.");
-  neopixelWrite(RGB_BUILTIN, 0, 255, 0); // Set to green (R=0, G=255, B=0)
-  
-  displayMenu();
+  showReady();
+  say("[INFO] KestrelSAT online. Send 1 for the menu.");
 }
-/////////////////////////////////////////////////////////////////////////////////////////////////
-
 
 /////////////////////////////////////////////////////////////////////////////////////////////////
 // MAIN LOOP:
 /////////////////////////////////////////////////////////////////////////////////////////////////
 void loop() {
-  
-  if(Serial.available()>0){ // if user sends character, parse it
-    char c = Serial.read();
-    while(Serial.available()>0) Serial.read(); // clear any characters in buffer
-    switch(c){
-      case 'S': // run test
-        //--------
-        Serial.println("[INFO] Beginning test.");        
-        runTest();
-        //--------
-        break;
-      case 'L': // list files
-        //--------
-        Serial.println("[INFO] Listing files on SD card...");
-        sd_listFiles("/", 0);
-        //--------
-        break;
-      case 'P': // print file selected by user
-        //--------
-        sd_printFileMenu();
-        //--------
-        break;
-      default:
-        Serial.println("[CAUTION] Invalid Input.");
-        break;
-    }
-    displayMenu();
-  }
+  if (heartbeatDue()) sendHeartbeat();
 
-  if (timeLastMenuDisplay + interval_menuDisplay < millis()) { // periodic menu display
-    timeLastMenuDisplay = millis();
-    displayMenu();
-  }
-
+  Command command;
+  if (readCommand(command)) doCommand(command);
 }
-/////////////////////////////////////////////////////////////////////////////////////////////////
-
 
 /////////////////////////////////////////////////////////////////////////////////////////////////
-// FUNCITON DEFINITIONS:
+// FUNCTION DEFINITIONS:
 /////////////////////////////////////////////////////////////////////////////////////////////////
 
-/*---------------------------------------------------------------------------------------------*/
-// Display Menu:
-/*---------------------------------------------------------------------------------------------*/
-/**
-* @brief Displays Main Menu
-* @return none
-*/
-void displayMenu(){
-  Serial.println("\n--------------------------");
-  Serial.println("[MENU]");
-  Serial.println("  Send 'S' to Start test.");
-  Serial.println("  Send 'L' to List files on SD card.");
-  Serial.println("  Send 'P' to Print file from SD.");
-  Serial.println("--------------------------\n");
-} // end function displayMenu()
-
-
-/*---------------------------------------------------------------------------------------------*/
-// Run Test:
-/*---------------------------------------------------------------------------------------------*/
-/**
-* @brief Runs the test
-* @return none
-// */
-void runTest(){
-  neopixelWrite(RGB_BUILTIN, 0, 0, 255); // Set to blue (R=0, G=0, B=255)
-
-
-  sd_createDataFile(&dataFile); // create data file on SD card
-  
-  while(Serial.available()>0) Serial.read(); // clear any characters in buffer
-  Serial.println("[INFO] Send any key to start. ***Send 'X' to stop test.***");
-  while(!Serial.available()){delay(10);} // Wait for user to start test
-  while(Serial.available()>0) Serial.read(); // clear any characters in buffer
-  while(true){
-    
-    if(Serial.available()>0){ // Check for user input
-      char c = Serial.read();
-      switch(c){
-        case 'X':
-          while(Serial.available()>0) Serial.read(); // clear any characters in buffer
-          dataFile.close();
-          Serial.println("[INFO] Test Complete.");
-          neopixelWrite(RGB_BUILTIN, 0, 255, 0); // Set to green (R=0, G=255, B=0)
-          return;
-        default:
-          Serial.println("[CAUTION] Invalid Input, continuing test...");
-          break;
-      }
-    }
-    
-    if(millis() > timeNext_testPoint){ // Collect Test Point loop
-      uint32_t startTime = millis();
-      timeNext_testPoint += interval_testPoint; // Update time for next Test Point
-
-      // Collect Test Point (each reading takes ~ 1ms):
-      float testPoint_current_mA = 0.0; 
-      float testPoint_voltage_V = 0.0; 
-      for (int ii = 0; ii < num_samples_per_testpoint; ii++){ // sum X readings
-        testPoint_current_mA += ina238.getCurrent_mA();
-        testPoint_voltage_V += ina238.getBusVoltage_V() + (ina238.getShuntVoltage_mV() / 1000.0);
-      }
-      testPoint_current_mA /= num_samples_per_testpoint; // average readings 
-      testPoint_voltage_V /= num_samples_per_testpoint; // average readings
-
-      // Print data to file:
-      dataFile.print(millis());
-      dataFile.print(",");
-      dataFile.print(testPoint_current_mA,6);
-      dataFile.print(",");
-      dataFile.println(testPoint_voltage_V,6);
-      dataFile.flush(); // save file
-
-      //Print to Serial:
-      Serial.print("Current(mA):");
-      Serial.print(testPoint_current_mA,6);
-      Serial.print(",Voltage(V):");
-      Serial.println(testPoint_voltage_V,6);
-      // Serial.print(",collectTime(ms):");
-      // Serial.println(millis() - startTime); //~95 ms per test point
-    }
+// Find the INA238 and choose how it measures.
+void startSensor() {
+  sensorFound = ina238.begin(SOLAR_INA238_ADDRESS, &Wire);
+  if (!sensorFound) {
+    say("[ERROR] INA238 not found. Check its cable, then press the reset button.");
+    return;
   }
-} // end function runTest()
+  // The INA238 finds current from the tiny voltage across a 0.015 ohm "shunt" resistor.
+  // 0.5 A is the largest current we expect. A smaller limit gives a finer reading.
+  ina238.setShunt(0.015, 0.5);
 
-
-/*---------------------------------------------------------------------------------------------*/
-// Initialize INA238 Sensor:
-/*---------------------------------------------------------------------------------------------*/
-/**
-* @brief Initializes INA238 sensor
-* @return none
-// */
-void initINA238()
-{
-  if (!ina238.begin()) {
-    Serial.println("[ERROR] Couldn't find INA238 chip");
-    while (1)
-      ;
-  }
-  Serial.println("[INFO] Found INA238 chip");
-  // set shunt resistance and max current
-  ina238.setShunt(0.015, 0.5); //
-
+  // Each reading is the average of 128 quick measurements of 150 microseconds each.
+  // Voltage and current together take about 40 ms, so every test point gets a new reading.
+  ina238.setMode(INA2XX_MODE_CONT_BUS_SHUNT);       // measure voltage and current, nonstop
   ina238.setAveragingCount(INA2XX_COUNT_128);
-  uint16_t counts[] = {1, 4, 16, 64, 128, 256, 512, 1024};
-  Serial.print("[INFO] Averaging counts: ");
-  Serial.println(counts[ina238.getAveragingCount()]);
-
-  // set the time over which to measure the current and bus voltage
   ina238.setVoltageConversionTime(INA2XX_TIME_150_us);
-  Serial.print("[INFO] Voltage conversion time: ");
-  switch (ina238.getVoltageConversionTime()) {
-  case INA2XX_TIME_50_us:
-    Serial.print("50");
-    break;
-  case INA2XX_TIME_84_us:
-    Serial.print("84");
-    break;
-  case INA2XX_TIME_150_us:
-    Serial.print("150");
-    break;
-  case INA2XX_TIME_280_us:
-    Serial.print("280");
-    break;
-  case INA2XX_TIME_540_us:
-    Serial.print("540");
-    break;
-  case INA2XX_TIME_1052_us:
-    Serial.print("1052");
-    break;
-  case INA2XX_TIME_2074_us:
-    Serial.print("2074");
-    break;
-  case INA2XX_TIME_4120_us:
-    Serial.print("4120");
-    break;
-  }
-  Serial.println(" uS");
-
   ina238.setCurrentConversionTime(INA2XX_TIME_150_us);
-  Serial.print("[INFO] Current conversion time: ");
-  switch (ina238.getCurrentConversionTime()) {
-  case INA2XX_TIME_50_us:
-    Serial.print("50");
-    break;
-  case INA2XX_TIME_84_us:
-    Serial.print("84");
-    break;
-  case INA2XX_TIME_150_us:
-    Serial.print("150");
-    break;
-  case INA2XX_TIME_280_us:
-    Serial.print("280");
-    break;
-  case INA2XX_TIME_540_us:
-    Serial.print("540");
-    break;
-  case INA2XX_TIME_1052_us:
-    Serial.print("1052");
-    break;
-  case INA2XX_TIME_2074_us:
-    Serial.print("2074");
-    break;
-  case INA2XX_TIME_4120_us:
-    Serial.print("4120");
-    break;
+  say("[INFO] INA238 ready.");
+}
+
+// Green = ready to test, red = the sensor is missing.
+void showReady() {
+  if (sensorFound) setStatusColor(0, 40, 0);
+  else setStatusColor(40, 0, 0);
+}
+
+// Voltage of the solar array (V). The sensor measures the voltage on the load side of its
+// shunt resistor, so add the small voltage lost in the shunt to get the array side.
+float arrayVoltage() {
+  return ina238.getBusVoltage_V() + ina238.getShuntVoltage_mV() / 1000.0;
+}
+
+// Tell the ground station that KestrelSAT is alive, and for how long it has been on.
+void sendHeartbeat() {
+  tlm.start("HB");
+  tlm.add("up_s", millis() / 1000);
+  tlm.send();
+}
+
+// Do what the ground station asked for.
+void doCommand(const Command &command) {
+  switch (command.number) {
+    case 0:                         // Stop. Nothing is running here, so just reply.
+      acknowledge(command);
+      break;
+
+    case 1:
+      acknowledge(command);
+      showMenu();
+      break;
+
+    case 2:
+      acknowledge(command);
+      sendStatus();
+      break;
+
+    case 3:
+      acknowledge(command);
+      digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN));
+      say(digitalRead(LED_BUILTIN) ? "[INFO] LED on" : "[INFO] LED off");
+      break;
+
+    case 4:
+      acknowledge(command);
+      listFiles();
+      break;
+
+    case 30:
+      runEPSTest(command);
+      break;
+
+    default:
+      refuse(command, "unknown command - send 1 for the menu");
   }
-  Serial.println(" uS");
-} // end function initINA238()
+}
 
+void showMenu() {
+  say("[MENU] Send a number:");
+  say("  0  Stop the running test");
+  say("  1  Show this menu");
+  say("  2  Status");
+  say("  3  Toggle the LED");
+  say("  4  List the files on the SD card");
+  say("  30  Start the solar array test");
+}
 
+void sendStatus() {
+  tlm.start("ST");
+  tlm.add("up_s", millis() / 1000);
+  if (sensorFound) {
+    tlm.add("I_mA", ina238.getCurrent_mA(), 2);
+    tlm.add("V", arrayVoltage(), 3);
+  }
+  tlm.send();
+}
+
+/**
+ * @brief Record the solar array's current and voltage until command 0 arrives.
+ *
+ * Turn the potentiometer slowly from end to end during the test to trace out the I-V curve.
+ */
+void runEPSTest(const Command &command) {
+  if (!sensorFound) {
+    refuse(command, "INA238 not found");
+    return;
+  }
+  if (!openDataFile("Lab3", "time (ms),current (mA),voltage (V)")) {
+    refuse(command, "no SD card");
+    return;
+  }
+  acknowledge(command);
+  say("[INFO] Test started. Send 0 to stop.");
+  setStatusColor(0, 0, 40);                    // blue = test running
+
+  unsigned long startTime = millis();
+  unsigned long nextPoint = startTime;
+  while (true) {
+    if (stopRequested()) break;                // command 0 ends the test
+    if (millis() < nextPoint) continue;        // not time for the next test point yet
+    nextPoint += POINT_INTERVAL;
+
+    // Measure:
+    unsigned long time = millis() - startTime;
+    float current = ina238.getCurrent_mA();
+    float voltage = arrayVoltage();
+
+    // Save on the SD card:
+    writeDataRow(String(time) + "," + String(current, 3) + "," + String(voltage, 4));
+
+    // Send to the ground station:
+    tlm.start("TP");
+    tlm.add("I_mA", current, 2);
+    tlm.add("V", voltage, 3);
+    tlm.send();
+  }
+
+  closeDataFile();
+  say("[INFO] Test complete.");
+  showReady();
+}

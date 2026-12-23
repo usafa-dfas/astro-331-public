@@ -4,7 +4,8 @@ This is how KestrelSAT and the KestrelSAT Ground Control Station (GCS) talk to e
 The same text goes over the USB cable (Direct Connection) and over the XBee radios (Remote
 Connection), so firmware that works on one works on the other.
 
-**Status:** draft for GCS v4.0. The lab code is being moved to this format one lab at a time.
+**Status:** draft for GCS v4.0. Labs 3, 4, 6 and 7 use this format. Commands `5` and `6` (file
+download) are not built yet. Lab 5 uses the camera's own format over USB.
 
 ## 1. Lines
 
