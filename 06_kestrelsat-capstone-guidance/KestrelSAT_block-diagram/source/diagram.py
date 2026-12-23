@@ -51,7 +51,7 @@ def wrap(s, size, maxw, weight="Regular"):
 C = dict(
     ink="#1F2937", sub="#4B5563", faint="#6B7280", line="#9CA3AF",
     v5="#DC2626", vbat="#EA580C", vsol="#D97706", gnd="#111827",
-    qt_gnd="#111111", qt_v="#E11D48", qt_sda="#2563EB", qt_scl="#EAB308",
+    qt_gnd="#111111", qt_v="#E11D48", qt_sda="#2563EB", qt_scl="#EAB308", v33="#9F1239",
     uart="#059669", spi="#7C3AED", pwm="#DB2777", enc="#0891B2", motor="#374151",
     analog="#65A30D", usb="#475569", rf="#0284C7",
 )
@@ -302,7 +302,7 @@ def draw(level, height=880, fs=1.0):
     cv.dot(sw + 34, 470, C["v5"], 3.6, layer="block")
     cv.path([(sw, Y(470)), (sw + 31, Y(470) - 16)], C["v5"], 3, layer="block", raw=True)
     T(sw + 17, Y(470) - 22 * fs, "Power switch", 10.5, "SemiBold", C["v5"], "middle", raw=True)
-    for x, y2 in [(851, 420), (690, 308), (1150, 412), (1180, 412), (1420, 412)]:   # 5 V drops
+    for x, y2 in [(851, 420), (690, 308), (1150, 412), (1180, 412)]:   # 5 V drops
         cv.path([(x, 345), (x, y2)], C["v5"], 3.0)
         cv.dot(x, 345, C["v5"], 4.2)
     dx, dyy = 851, Y(345) + (Y(420) - Y(345)) * 0.45                 # diode, pointing down
@@ -321,7 +321,6 @@ def draw(level, height=880, fs=1.0):
         T(696, Y(330), "5 V", 9.5, "Bold", C["v5"], raw=True)
         T(1146, Y(412) - 5, "VIN", 9, "Bold", C["v5"], "end", raw=True)
         T(1186, Y(412) - 5, "VCC", 9, "Bold", C["v5"], raw=True)
-        T(1426, Y(412) - 5, "ENC VCC", 9, "Bold", C["v5"], raw=True)
         cv.label(1462, 772, "5 V", 9.5, "Bold", C["v5"])
 
     # ------------------------------------------------ STEMMA QT daisy chain (I2C)
@@ -343,6 +342,11 @@ def draw(level, height=880, fs=1.0):
     cv.path([(1330, 572), (1330, 612), (975, 612), (975, 556), (860, 556)], C["enc"], 2.3)   # encoder
     cv.path([(1344, 572), (1344, 626), (961, 626), (961, 570), (860, 570)], C["enc"], 2.3)
     cv.pill(1160, 619, "Encoder A / B", C["enc"], 10)
+    # 3.3 V from the Adalogger's 3V3 pin to the encoder's VCC (motor block bottom)
+    cv.path([(860, 594), (947, 594), (947, 640), (1358, 640), (1358, 572)], C["v33"], 2.6)
+    cv.pill(1250, 640, "3.3 V", C["v33"], 9.5)
+    if L >= 2:
+        cv.label(866, 594, "3V3 out", 9.5, "SemiBold", C["v33"], above=False)
     if L >= 2:
         cv.label(866, 488, "GP9 → PWM1", 9.5, "SemiBold", C["pwm"])
         cv.label(866, 502, "GP10 → PWM2", 9.5, "SemiBold", C["pwm"], above=False)
@@ -390,7 +394,7 @@ def draw(level, height=880, fs=1.0):
     cv.pill(zx + 18 + text_w("2.4 GHz RF link", 10 * fs, "SemiBold") / 2 + 6, 170, "2.4 GHz RF link", C["rf"], 10)
 
     # ------------------------------------------------ notes panel
-    addr = [("0x40", "Solar power monitor", 2), ("0x41", "Battery power monitor", 5),
+    addr = [("0x40", "Solar power monitor", 2), ("0x44", "Battery power monitor", 5),
             ("0x48", "Sun sensor ADC", 14), ("0x69", "IMU", 13)]
     y0, dy = Y(178) + 46 * fs, (Y(325) - Y(178) - 56 * fs) / 3.4
     for i, (a, nm, n) in enumerate(addr):
@@ -466,7 +470,7 @@ def legend(cv, title=True):
     T(xx + 4, yy + 4 * fs, "(4-pin JST SH, daisy-chained)", 10, "Regular", C["faint"], layer="top", raw=True)
 
     items = [
-        ("+5 V bus", C["v5"], 3.6, None), ("Battery", C["vbat"], 3.2, None),
+        ("+5 V bus", C["v5"], 3.6, None), ("+3.3 V", C["v33"], 2.6, None), ("Battery", C["vbat"], 3.2, None),
         ("Solar array", C["vsol"], 3.2, None), ("Motor drive", C["motor"], 3.4, None),
         ("UART serial", C["uart"], 2.2, None), ("SPI bus", C["spi"], 2.2, None),
         ("PWM command", C["pwm"], 2.2, None), ("Encoder A/B", C["enc"], 2.2, None),
@@ -479,9 +483,9 @@ def legend(cv, title=True):
       extra='letter-spacing="1.2"')
     colw = (bw - 28) / 3
     r0 = cv.Y(by) + 42 * fs
-    rowh = (cv.Y(by + bh) - r0 - 4) / 4
+    rowh = (cv.Y(by + bh) - r0 - 4) / 5
     for k, (nm, col, wd, dash) in enumerate(items):
-        c, r = divmod(k, 4)
+        c, r = divmod(k, 5)
         x, y = bx + 16 + c * colw, r0 + r * rowh + 2
         if col is None:
             g = len(cv.layers["block"])
