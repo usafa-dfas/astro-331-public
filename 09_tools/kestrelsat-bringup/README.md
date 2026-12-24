@@ -19,8 +19,8 @@ peripheral, one at a time, on the **Feather RP2040 Adalogger** (default) or the
 | `a` | Run the quick checks again |
 | `x` | Read the KestrelSAT XBee settings with `+++` / `AT` commands. Proves both XBee wires work, and shows whether the new profile (115200 baud) is loaded |
 | `u` | Link test: sends `bring-up hello N` over XBee each second and prints anything the ground sends back |
-| `m` | Spins the reaction wheel at +50 %, -50 % and +100 % and checks the encoder counts both ways |
-| `s` | Sun sensor readings for 10 s |
+| `m` | Spins the reaction wheel at +50 %, -50 % and +100 % (about 20 s, with gradual speed changes) and checks the encoder counts both ways |
+| `s` | Sun sensor voltages until you press Enter, from the ADS1015, or from the MCU pins A0-A3 if no ADS1015 is found |
 | `p` | Solar and battery voltage and current for 10 s |
 
 ## Wiring on the Adalogger (proposed)
@@ -32,14 +32,27 @@ All pins are 3.3 V. These pin choices are proposed; change them in
 | --- | --- | --- |
 | XBee DOUT (radio transmit) | RX (GP1) | 16 |
 | XBee DIN (radio receive) | TX (GP0) | 17 |
-| I2C: INA238 solar `0x40`, INA238 battery `0x41`, IMU `0x69` | SDA / SCL | SDA / SCL |
-| Sun sensors +X, +Y, -X, -Y | A0, A1, A2, A3 | A0, A1, A2, A3 |
+| I2C: INA238 solar `0x40`, INA238 battery `0x44`, ADS1015 `0x48`, IMU `0x69` | SDA / SCL | SDA / SCL |
+| Sun sensors +X, +Y, -X, -Y on ADS1015 inputs A0, A1, A2, A3 (`0x48`) | SDA / SCL (without an ADS1015: A0, A1, A2, A3) | A0, A1, A2, A3 |
 | Motor driver PWM1, PWM2 | 9, 10 | 33, 15 |
 | Encoder A, B | 11, 12 | 14, 32 |
 | SD card | built in (SPI1, CS GP23) | built in (CS 5) |
 | Camera CS (Lab 5) | 25 | 12 |
 
-The battery INA238 needs its A0 address jumper set so it answers at `0x41`.
+**Encoder power (Pololu 4802 motor).** The encoder needs at least 3.5 V, and its A and B
+outputs swing up to whatever voltage powers it. Power it from 5 V and put a 5 V to 3.3 V level
+shifter between A / B and pins 11 / 12. Never connect 5 V encoder outputs straight to the
+Adalogger. On the motor's own leads, green is encoder ground and blue is encoder power; the
+extension cable used in the labs has different colors.
+
+For a kit with the older Pololu 4758 motor, set `ENCODER_COUNTS_PER_WHEEL_REV` to 640 in
+`include/bringup_pins.h`.
+
+The battery INA238 needs its A1 address jumper soldered closed so it answers at `0x44`.
+
+**INA238 current path.** Solar: array + to VIN+, VIN- to the power manager's solar input.
+Battery: battery + to VIN+, VIN- to the power manager's battery input. The sketch flips the
+battery sign so that + means charging and - means discharging.
 
 ## XBee profiles
 
