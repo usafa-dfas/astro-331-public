@@ -174,9 +174,9 @@
 <rect x="575" y="273.7" width="290" height="5" rx="2" fill="#065F46"/>
 <text x="587.0" y="306.1" font-family="Inter, Arial, sans-serif" font-size="20.15" font-weight="700" fill="#1F2937" text-anchor="start">Comm Radio</text>
 <text x="587.0" y="330.3" font-family="Inter, Arial, sans-serif" font-size="15.60" font-weight="400" fill="#4B5563" text-anchor="start">Digi XBee 3 (2.4 GHz) on SparkFun</text>
-<text x="587.0" y="350.3" font-family="Inter, Arial, sans-serif" font-size="15.60" font-weight="400" fill="#4B5563" text-anchor="start">XBee Explorer Regulated</text>
+<text x="587.0" y="350.3" font-family="Inter, Arial, sans-serif" font-size="15.60" font-weight="400" fill="#4B5563" text-anchor="start">XBee Explorer USB</text>
 <text x="587.0" y="371.3" font-family="JetBrains Mono, monospace" font-size="13.65" font-weight="500" fill="#065F46" text-anchor="start">Digi XB3-24Z8PT · SparkFun</text>
-<text x="587.0" y="388.8" font-family="JetBrains Mono, monospace" font-size="13.65" font-weight="500" fill="#065F46" text-anchor="start">WRL-11373</text>
+<text x="587.0" y="388.8" font-family="JetBrains Mono, monospace" font-size="13.65" font-weight="500" fill="#065F46" text-anchor="start">WRL-11812</text>
 <text x="587.0" y="406.3" font-family="Inter, Arial, sans-serif" font-size="13.65" font-weight="400" fill="#6B7280" text-anchor="start">UART 115200 baud</text>
 <rect x="575" y="575.1" width="285" height="281.7" rx="8" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.6" filter="url(#shadow)"/>
 <rect x="575" y="575.1" width="285" height="5" rx="2" fill="#3730A3"/>
