@@ -183,11 +183,11 @@
 <rect x="575" y="216.4" width="290" height="5" rx="2" fill="#065F46"/>
 <text x="587.0" y="241.9" font-family="Inter, Arial, sans-serif" font-size="14.50" font-weight="700" fill="#1F2937" text-anchor="start">Comm Radio</text>
 <text x="587.0" y="260.4" font-family="Inter, Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4B5563" text-anchor="start">Digi XBee 3 (2.4 GHz) on SparkFun XBee</text>
-<text x="587.0" y="275.2" font-family="Inter, Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4B5563" text-anchor="start">Explorer Regulated</text>
-<text x="587.0" y="291.4" font-family="JetBrains Mono, monospace" font-size="10.00" font-weight="500" fill="#065F46" text-anchor="start">Digi XB3-24Z8PT · SparkFun WRL-11373</text>
+<text x="587.0" y="275.2" font-family="Inter, Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4B5563" text-anchor="start">Explorer USB</text>
+<text x="587.0" y="291.4" font-family="JetBrains Mono, monospace" font-size="10.00" font-weight="500" fill="#065F46" text-anchor="start">Digi XB3-24Z8PT · SparkFun WRL-11812</text>
 <text x="587.0" y="304.2" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#6B7280" text-anchor="start">UART 115200 baud</text>
 <text x="587.0" y="317.0" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• 250 kbps RF, +8 dBm, ≈1.2 km line of sight</text>
-<text x="587.0" y="329.8" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• Carrier: 5 V → 3.3 V regulator</text>
+<text x="587.0" y="329.8" font-family="Inter, Arial, sans-serif" font-size="10.00" font-weight="400" fill="#4B5563" text-anchor="start">• Carrier: 5 V in, 3.3 V regulator and logic</text>
 <rect x="575" y="471.5" width="285" height="238.4" rx="8" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.6" filter="url(#shadow)"/>
 <rect x="575" y="471.5" width="285" height="5" rx="2" fill="#3730A3"/>
 <text x="587.0" y="556.1" font-family="Inter, Arial, sans-serif" font-size="14.50" font-weight="700" fill="#1F2937" text-anchor="start">C&amp;DH Flight Computer</text>

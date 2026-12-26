@@ -161,7 +161,7 @@
 <rect x="575" y="221.6" width="290" height="5" rx="2" fill="#065F46"/>
 <text x="720.0" y="261.6" font-family="Inter, Arial, sans-serif" font-size="18.70" font-weight="700" fill="#1F2937" text-anchor="middle">Comm Radio</text>
 <text x="720.0" y="284.7" font-family="Inter, Arial, sans-serif" font-size="14.85" font-weight="400" fill="#4B5563" text-anchor="middle">Digi XBee 3 (2.4 GHz) on SparkFun</text>
-<text x="720.0" y="303.7" font-family="Inter, Arial, sans-serif" font-size="14.85" font-weight="400" fill="#4B5563" text-anchor="middle">XBee Explorer Regulated</text>
+<text x="720.0" y="303.7" font-family="Inter, Arial, sans-serif" font-size="14.85" font-weight="400" fill="#4B5563" text-anchor="middle">XBee Explorer USB</text>
 <rect x="575" y="437.0" width="285" height="201.3" rx="8" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.6" filter="url(#shadow)"/>
 <rect x="575" y="437.0" width="285" height="5" rx="2" fill="#3730A3"/>
 <text x="717.5" y="535.9" font-family="Inter, Arial, sans-serif" font-size="18.70" font-weight="700" fill="#1F2937" text-anchor="middle">C&amp;DH Flight Computer</text>
